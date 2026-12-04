@@ -1,5 +1,7 @@
 # Lithium 26.3 vanilla parity findings
 
+[Read the illustrated report on GitHub Pages](https://furrymileon.github.io/lithium/).
+
 AI-written patches for review, based on [CaffeineMC/lithium `c9190955`](https://github.com/CaffeineMC/lithium/commit/c91909556734401c1ab82c66043fa6bfc85b9228). Each in-game comparison used fresh dedicated servers: stock Minecraft 26.3, or Fabric Loader 0.19.5 with Lithium as the only installed mod. The two easiest failures to reproduce are a stuck hopper and a missed comparator update.
 
 ## A hopper can stay stuck after its input becomes insertable

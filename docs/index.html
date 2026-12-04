@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>Lithium 26.3 | Vanilla parity findings</title>
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:12px}body{margin:0;color:#1d302d;background:#f5f4ed;font:16px/1.53 system-ui,-apple-system,"Segoe UI",sans-serif;--line:#cbd2c8;--green:#145b47;--muted:#4e625b;--red:#8a352e}main,.mast{width:min(1100px,calc(100% - 48px));margin:auto}.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}.brand,.eyebrow,.index,.chip,.legend,th,.files,.schem-label{font:650 .76rem/1.35 ui-monospace,"DejaVu Sans Mono",monospace;letter-spacing:.025em}.brand{display:flex;align-items:center;gap:10px}.mark{width:26px;height:26px;display:inline-grid;place-items:center;background:var(--green);color:white;border-radius:4px;font:700 14px/1 monospace}.sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}a:focus-visible,summary:focus-visible{outline:3px solid #db841c;outline-offset:3px}h1,h2,h3,h4,p,figure{margin:0}h1,h2,h3,h4{color:inherit}h1,h2{font-family:Georgia,"DejaVu Serif",serif;font-weight:500;letter-spacing:-.034em}h1{font-size:clamp(2.4rem,5.1vw,4.35rem);line-height:1.04;margin:.22em 0}h2{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15}h3{font-size:1.22rem;line-height:1.28;margin:10px 0}h4{font-size:1rem;margin:10px 0 4px}a{color:#145944;text-decoration:underline;text-underline-offset:.18em;text-decoration-color:#8eac9d}a:hover{color:#071f17;text-decoration-color:currentColor}code{font:500 .9em/1.35 ui-monospace,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}p{margin:.5em 0}.hero{background:#183c34;color:#f5f6e8;border-radius:12px;padding:clamp(22px,4vw,47px);display:grid;grid-template-columns:1fr 150px;align-items:center;gap:20px;position:relative;overflow:hidden}.hero .eyebrow{color:#bfdfb2}.hero p{max-width:65ch;color:#e0e9dd}.hero svg{width:100%;height:auto;color:#c5e3ad}.nav{display:flex;align-items:center;flex-wrap:wrap;gap:7px 20px;margin:14px 0 0;padding:8px 0 14px;border-bottom:1px solid var(--line);font-size:.87rem}.nav a{text-decoration:none;border-bottom:1px dotted #829888}.sectionhead{display:flex;align-items:baseline;gap:13px;margin:35px 0 14px}.index{color:var(--green)}.pair,.diagrams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:#fffef9;border:1px solid var(--line);padding:clamp(16px,2.25vw,27px);border-radius:8px;min-width:0}.card p{max-width:85ch}.chip{display:inline-block;border:1px solid #d5dad3;background:#f1f3ec;color:#40524c;border-radius:4px;padding:4px 7px;white-space:normal}.good{color:#15583c;background:#e8f4e3;border-color:#aecbac}.warn{color:#69420a;background:#fff0d6;border-color:#ddb97a}.bad{color:#812f2b;background:#ffede7;border-color:#ddb0a5}.result{border-left:3px solid #5b8565;margin:16px 0 4px;padding-left:12px;font-weight:650}.refs{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.86rem;margin-top:12px}.lead{color:var(--muted);max-width:86ch}.tablebox{max-width:100%;margin:16px 0}.tablebox table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.93rem}.tablebox th,.tablebox td{padding:9px 5px;text-align:center;border-bottom:1px solid var(--line)}.tablebox th:first-child,.tablebox td:first-child{text-align:left}.tablebox th{background:#edf1e8;color:#354b41;font-size:.78rem}.tablebox th:first-child{width:40%}.cell-ok{color:#215a40;background:#eff6ed}.cell-no{color:#842f27;background:#fceddf;font-weight:700}.legend{color:var(--muted);line-height:1.55}.inline{display:inline-block}.note{margin:12px 0;padding:11px 15px;background:#f1f1e8;border-radius:3px}.stack>*+*{margin-top:12px}.compact h3{margin:4px 0 6px}.compact header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.list{padding-left:1.25em;margin:8px 0}.list li{margin:.38em 0}details{margin:.8em 0}summary{cursor:pointer;color:var(--green);font-weight:650}summary:hover{text-decoration:underline}.files{color:#42544b;overflow-wrap:anywhere;margin-top:10px;line-height:1.8}.design .schem-label{color:var(--muted);margin:7px 0}.panel{margin-top:8px;background:#f6f7ef;border:1px solid var(--line);border-radius:6px;padding:11px;min-width:0}.flow{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:.87rem}.box{padding:6px 8px;border:1px solid #95a897;background:#fffef9;border-radius:4px}.box.deep{border:2px solid #376854;background:#e3efdf;font-weight:650}.merbox svg{width:100%;height:auto;max-height:150px}.wins{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;font-size:.94rem}.top{background:#e5efdf;border:1px solid #bad0b5;padding:20px;border-radius:8px;margin:24px 0}.foot{padding:16px 0 35px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}::selection{background:#c2ddb0}.card a,.panel,.note{overflow-wrap:anywhere}@media(max-width:700px){main,.mast{width:calc(100% - 28px)}.pair{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero svg{display:none}.diagrams,.wins{grid-template-columns:1fr}.nav{gap:7px 13px}.tablebox th,.tablebox td{font-size:.76rem;padding:8px 3px}.sectionhead{margin-top:27px}.mast{padding:12px 0}.nav{font-size:.8rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{body{background:white;color:black;font-size:10pt}.nav{display:none}main,.mast{width:100%}.hero{background:white;color:black;border:1px solid #777;padding:15px}.hero p,.hero .eyebrow{color:#303b35}.hero svg{display:none}.pair,.diagrams,.wins{display:block}.card,.panel,.top{break-inside:avoid;margin-bottom:8px;padding:10px}.sectionhead,h3{break-after:avoid}.sectionhead{margin-top:15px}a{color:#164d39}.tablebox{break-inside:avoid}@page{margin:15mm}}</style>
+</head>
+<body>
+<header class="mast"><div class="brand">
+<span class="mark">Li</span>LITHIUM / 26.3</div></header><main><header class="hero"><div>
+<div class="eyebrow">MINECRAFT JAVA · FABRIC 0.19.5 · c9190955</div>
+<h1>Where Lithium differs<br>from vanilla</h1>
+<p>Minecraft 26.3 on fresh dedicated servers: vanilla against Fabric with Lithium as the only installed mod. Six AI-written fixes are on the fork for review.</p>
+</div>
+<svg aria-hidden="true" viewbox="0 0 150 140" fill="none" stroke="currentColor" stroke-linejoin="round"><g stroke-width="2"><path d="M13 44 66 20l64 22-55 27zM13 44v15l62 28 55-29V42M75 69v18M27 67l22 30 25 11 31-15 17-31M49 97v15l25 12 26-13V95M74 108v16"></path><path d="M67 10 76 6l10 4-9 5zM67 10v9l10 5 9-5v-9M77 15v9"></path></g></svg></header><nav class="nav" aria-label="Report sections"><a href="#game">In game</a><a href="#clock">Tick order</a><a href="#method">Method bugs</a><a href="#design">Architecture</a><a href="https://github.com/FurryMileon/lithium/blob/734dc31a7c8a08109bce799e46f6bae8834920e4/audit/26.3/README.md">GitHub ↗</a></nav><div class="sectionhead" id="game">
+<span class="index">01</span><h2>In-game findings</h2>
+</div>
+<div class="pair grid gap-4">
+<article class="card "><span class="chip good">Verified fix</span><h3>Hopper stays stuck</h3>
+<p>A hopper cannot insert cobblestone into a dispenser because the two stacks have different nested contents. A command changes only the nested item so they can now merge. Lithium still remembers the failed insertion.</p>
+<div class="result">Destination count one tick later: vanilla 2, Lithium 1, fixed 2.</div>
+<p>The fix notifies inventory listeners after the write. Tests cover edits to source or destination, whole-stack replacement and an untouched control.</p>
+<div class="refs">
+<a href="https://github.com/FurryMileon/lithium/commit/e38ddbf80822730e554a390a4ae2d24019b2f30f">Fix <code>e38ddbf8</code></a><a href="https://github.com/FurryMileon/lithium/blob/734dc31a7c8a08109bce799e46f6bae8834920e4/audit/26.3/aliases/contents.py">Fixture</a><a href="https://github.com/FurryMileon/lithium/blob/734dc31a7c8a08109bce799e46f6bae8834920e4/audit/26.3/aliases/contents-matrix-fix/observed.txt">Readback</a>
+</div></article><article class="card "><span class="chip good">Verified fix</span><h3>Comparator misses an update</h3>
+<p>A furnace output holds two items with a stack limit of seven. A hopper tries to extract one and puts it back. Subtracting one item from the rounded total differs from summing the reduced inventory in slot order.</p>
+<div class="result">The transient signal should drop from 11 to 10. After a silent disconnect vanilla reads 0; Lithium stays at 11.</div>
+<p>The fix replays the reduction only when exact subtraction is not guaranteed.</p>
+<div class="refs">
+<a href="https://github.com/FurryMileon/lithium/commit/76f8e6f15884abef984af65c55d43a6a5631f958">Fix <code>76f8e6f1</code></a><a href="https://github.com/FurryMileon/lithium/blob/734dc31a7c8a08109bce799e46f6bae8834920e4/audit/26.3/aliases/comparator.py">Fixture</a><a href="https://github.com/FurryMileon/lithium/blob/734dc31a7c8a08109bce799e46f6bae8834920e4/audit/26.3/final-verify/comparator/observed.txt">Readback</a>
+</div></article>
+</div>
+<div class="sectionhead" id="clock">
+<span class="index">02</span><h2>When the iron arrives</h2>
+</div>
+<article class="card "><span class="chip warn">Partial fix</span><h3>A daylight detector unlocks the receiver mid-tick</h3>
+<p><b>A</b> is the source hopper, <b>D</b> the daylight detector and <b>H</b> the receiving hopper. Iron enters H at T. Each cell gives the number of ticks until iron first appeared in the barrel. In contact runs a falling item touched A before the normal hopper ticks.</p>
+<div class="tablebox"><table>
+<caption class="sr">Ticks after T until the barrel first contains iron</caption>
+<thead><tr>
+<th scope="col">Order / event</th>
+<th scope="col">Vanilla</th>
+<th scope="col">Lithium</th>
+<th scope="col">Fix 07</th>
+<th scope="col">Clock ref.</th>
+</tr></thead>
+<tbody>
+<tr>
+<th scope="row">ADH<br>no contact</th>
+<td>7</td>
+<td class="cell-no">6 ≠</td>
+<td class="cell-ok">7</td>
+<td class="cell-ok">7</td>
+</tr>
+<tr>
+<th scope="row">ADH<br>contact</th>
+<td>6</td>
+<td class="cell-ok">6</td>
+<td class="cell-ok">6</td>
+<td class="cell-ok">6</td>
+</tr>
+<tr>
+<th scope="row">AHD, HAD, HDA<br>no contact</th>
+<td>7</td>
+<td class="cell-ok">7</td>
+<td class="cell-ok">7</td>
+<td class="cell-ok">7</td>
+</tr>
+<tr>
+<th scope="row">AHD, HAD, HDA<br>contact</th>
+<td>6</td>
+<td class="cell-no">7 ≠</td>
+<td class="cell-no">7 ≠</td>
+<td class="cell-ok">6</td>
+</tr>
+<tr>
+<th scope="row">DAH, DHA<br>no contact</th>
+<td>7</td>
+<td class="cell-ok">7</td>
+<td class="cell-ok">7</td>
+<td class="cell-ok">7</td>
+</tr>
+<tr>
+<th scope="row">DAH, DHA<br>contact</th>
+<td>6</td>
+<td class="cell-ok">6</td>
+<td class="cell-ok">6</td>
+<td class="cell-ok">6</td>
+</tr>
+</tbody>
+</table></div>
+<div class="legend">≠ means different from vanilla. Orders with identical outcomes share a row.</div>
+<p>If A has already ticked at T, the fix preserves the receiver’s one-tick delay across a rebind. It matches <b>9 of 12</b> cases, up from 8. We rejected an unconditional version: it regressed three contact cases that upstream got right.</p>
+<div class="refs">
+<a href="https://github.com/FurryMileon/lithium/commit/a6adce5b2ebbfbf93d3f87f13dda40b04a511592">Fix <code>a6adce5b</code></a><a href="https://github.com/FurryMileon/lithium/blob/734dc31a7c8a08109bce799e46f6bae8834920e4/audit/26.3/hopper-prephase/guarded-optimized-x02/intersection.json">12 outcomes</a><a href="https://github.com/FurryMileon/lithium/blob/734dc31a7c8a08109bce799e46f6bae8834920e4/audit/26.3/hopper-prephase/guarded-fallback-x01/intersection.json">Native insertion path</a>
+</div></article><div class="pair" style="margin-top:16px">
+<article class="card "><span class="chip bad">Still open</span><h3>Loaded but not ticking</h3>
+<p>Across the world border or in a loaded chunk without block ticks, H can receive an item without ticking. Vanilla leaves cooldown 8; Lithium leaves 7. After readmission the barrel gets the item one tick early.</p>
+<div class="result">Fix 07 and upstream have the same 20 differences in 132 observations.</div>
+<div class="refs"><a href="https://github.com/FurryMileon/lithium/blob/734dc31a7c8a08109bce799e46f6bae8834920e4/audit/26.3/border/base-01.gate-diff.tsv">Tick snapshots</a></div></article><article class="card "><span class="chip warn">Reference, not for merging</span><h3>The cost of an exact clock</h3>
+<p>An independent variant records time only when vanilla admits a hopper tick and skips its idle transfer search. It matched the border cases, the crossover above and 398 additional observations.</p>
+<div class="tablebox"><table>
+<thead><tr>
+<th>4,096 idle</th>
+<th>JVM 1</th>
+<th>JVM 2</th>
+</tr></thead>
+<tbody>
+<tr>
+<th>Lithium</th>
+<td>15</td>
+<td>10</td>
+</tr>
+<tr>
+<th>Reference</th>
+<td>61</td>
+<td>72</td>
+</tr>
+<tr>
+<th>Vanilla</th>
+<td>136</td>
+<td>131</td>
+</tr>
+</tbody>
+</table></div>
+<div class="legend">Whole-server tick medians, µs. Two fresh JVMs; not a production estimate.</div>
+<div class="refs"><a href="https://github.com/FurryMileon/lithium/blob/734dc31a7c8a08109bce799e46f6bae8834920e4/audit/26.3/patches/alternative-hopper-clock.patch">Reference patch</a></div></article>
+</div>
+<div class="note">
+<h3>The younger hopper took the only diamond</h3>
+<p>A piston powers a structure block that creates hopper A during block-entity iteration. A enters the pending list; younger B enters the active list before the pending append and ticks first. Power the same structure block directly and A wins. This is <b>vanilla behavior</b>, not another Lithium bug. In survival, a sculk catalyst can also create a sensor inside its own tick.</p>
+<div class="refs"><a href="https://github.com/FurryMileon/lithium/blob/734dc31a7c8a08109bce799e46f6bae8834920e4/audit/26.3/be-creation/piston-setup.commands">Vanilla setup commands</a></div>
+</div>
+<article class="card "><span class="chip warn">Experimental opt-in only</span><h3>Merging dropped items</h3>
+<p>The predictor checks capacity against the starting count instead of the count after the last merge. From 36, 20, 18, 8, vanilla leaves <b>64, 0, 18, 0</b>; opt-in Lithium leaves <b>56, 0, 18, 8</b>. No items are duplicated or lost. With a limit of 99, even a zero-item transfer can update age and pickup delay.</p>
+<div class="refs">
+<a href="https://github.com/FurryMileon/lithium/commit/3b02d103d0d44d7eff669bfe4265158cbf1b96c5">Fix <code>3b02d103</code></a><a href="https://github.com/FurryMileon/lithium/blob/734dc31a7c8a08109bce799e46f6bae8834920e4/audit/26.3/item-merge/replay.py">Reproducer</a>
+</div></article><div class="sectionhead" id="method">
+<span class="index">03</span><h2>Method-level findings</h2>
+</div>
+<div class="stack">
+<article class="card compact"><h3>Chunk ticket admission</h3>
+<p>The cache can suppress the first request or a stronger request in the same epoch. Three of nine admission decisions were wrong upstream; none after the fix. This test did not observe a chunk losing FULL status a tick early in the game.</p>
+<div class="refs">
+<a href="https://github.com/FurryMileon/lithium/commit/4c7dda729ddf201bfb8b82cc75227153cd5d42ac">Fix <code>4c7dda72</code></a><a href="https://github.com/FurryMileon/lithium/blob/734dc31a7c8a08109bce799e46f6bae8834920e4/audit/26.3/TicketAdmissionTest.java">Nine requests</a>
+</div></article><article class="card compact"><h3>Two inventories share one ItemStack</h3>
+<p>After a failed transfer rolls back, count goes 1 → 0 → 1. The second hopper still holds the item but its cache reports zero occupied slots. Open: the test deliberately constructs the shared reference. No persistent survival reproduction is known here. This is distinct from the stuck hopper above.</p>
+<div class="refs"><a href="https://github.com/FurryMileon/lithium/blob/734dc31a7c8a08109bce799e46f6bae8834920e4/audit/26.3/aliases/Probe.java">Shared-stack probe</a></div></article><article class="card compact"><h3>Internal collections</h3>
+<p>Fixed direct <code>next()</code>, access to the first visible index, and index corruption on a rejected duplicate. Six checks now pass. The seven below still fail; no gameplay consequence was established.</p>
+<details><summary>All 7 remaining discrepancies</summary><ol class="list">
+<li>
+<code>ReferenceMaskedList</code>: After 1,000 transient inserts/removals the physical size is 1,001 with one live entry.</li>
+<li>
+<code>ListIterator.set</code>: Removes instead of replacing; the membership index still claims the replacement is present.</li>
+<li>
+<code>previous(); remove()</code>: Fails to remove the last returned element.</li>
+<li>
+<code>subList.clear()</code>: The item is gone but contains returns true.</li>
+<li>
+<code>add(index, item)</code>: After an invalid index throws, contains finds an item that was never inserted.</li>
+<li>
+<code>remove(null entry)</code>: Removing the only null entry by index leaves it in the membership map.</li>
+<li>
+<code>BucketedList.next()</code>: An exhausted iterator throws the wrong exception.</li>
+</ol></details><div class="refs">
+<a href="https://github.com/FurryMileon/lithium/commit/83ab1e7bc2d035a88f1f36fb8ff57b39bb68e24f">Fix <code>83ab1e7b</code></a><a href="https://github.com/FurryMileon/lithium/blob/734dc31a7c8a08109bce799e46f6bae8834920e4/audit/26.3/final-verify/lists.tsv">All 13 checks</a>
+</div></article>
+</div>
+<div class="sectionhead" id="design">
+<span class="index">04</span><h2>Architecture review</h2>
+</div>
+<p class="lead">Two follow-on design candidates. The right-hand sketches show where a rule could live; they are not two additional patches.</p>
+<div class="stack">
+<article class="card design"><span class="chip good">Strong · in-process</span><h3>Keep inventory invalidation rules together</h3>
+<div class="diagrams">
+<div class="panel">
+<div class="schem-label">BEFORE · UPSTREAM</div>
+<div class="flow">
+<span class="box ">Map write</span><span aria-hidden="true">→</span><span class="box ">Pre-write event</span><span aria-hidden="true">→</span><span class="box deep">Stale decision</span>
+</div>
+</div>
+<div class="panel">
+<div class="schem-label">AFTER · PROPOSED</div>
+<div class="flow">
+<span class="box ">Write returns</span><span aria-hidden="true">→</span><span class="box ">Notify inventory</span><span aria-hidden="true">→</span><span class="box deep">Refresh on read</span>
+</div>
+</div>
+</div>
+<p>The map hook, stack and list jointly determine what a hopper sees. The item-entity index needs the old value to remove its key; the inventory needs the new value. Moving every callback to the end would lose that distinction.</p>
+<p>Keep cache validity and lazy fullness repair in the inventory module. Judge its interface by the transfer and comparator results. The existing map-to-stack adapter translates the event; there is no second storage adapter here. This seam does not require a general event framework.</p>
+<div class="wins">
+<p><b>depth / leverage:</b> one rule covers writes to the source and destination.</p>
+<p><b>locality:</b> delete this rule and previously skipped transfers need another way to notice writes.</p>
+</div>
+<div class="files">
+<a href="https://github.com/FurryMileon/lithium/blob/e38ddbf80822730e554a390a4ae2d24019b2f30f/common/src/main/java/net/caffeinemc/mods/lithium/mixin/util/item_component_and_count_tracking/PatchedDataComponentMapMixin.java"><code>PatchedDataComponentMapMixin.java</code></a> · <a href="https://github.com/FurryMileon/lithium/blob/e38ddbf80822730e554a390a4ae2d24019b2f30f/common/src/main/java/net/caffeinemc/mods/lithium/mixin/util/item_component_and_count_tracking/ItemStackMixin.java"><code>ItemStackMixin.java</code></a> · <a href="https://github.com/FurryMileon/lithium/blob/e38ddbf80822730e554a390a4ae2d24019b2f30f/common/src/main/java/net/caffeinemc/mods/lithium/common/hopper/LithiumStackList.java"><code>LithiumStackList.java</code></a>
+</div></article><article class="card design"><span class="chip warn">Worth exploring · in-process</span><h3>Let the receiver own its delay</h3>
+<div class="diagrams">
+<div class="panel">
+<div class="schem-label">BEFORE · UPSTREAM</div>
+<div class="merbox"><svg xmlns="http://www.w3.org/2000/svg" id="report-flow-0" width="100%" class="flowchart" style="max-width: 645.34375px;" viewBox="0 0 645.34375 174" role="img" aria-roledescription="flowchart-v2" aria-label="Upstream: both insertion paths set cooldown; the chunk later replaces the ticker."><style>#report-flow-0{font-family:system-ui;font-size:16px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#report-flow-0 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#report-flow-0 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#report-flow-0 .error-icon{fill:#552222;}#report-flow-0 .error-text{fill:#552222;stroke:#552222;}#report-flow-0 .edge-thickness-normal{stroke-width:1px;}#report-flow-0 .edge-thickness-thick{stroke-width:3.5px;}#report-flow-0 .edge-pattern-solid{stroke-dasharray:0;}#report-flow-0 .edge-thickness-invisible{stroke-width:0;fill:none;}#report-flow-0 .edge-pattern-dashed{stroke-dasharray:3;}#report-flow-0 .edge-pattern-dotted{stroke-dasharray:2;}#report-flow-0 .marker{fill:#666;stroke:#666;}#report-flow-0 .marker.cross{stroke:#666;}#report-flow-0 svg{font-family:system-ui;font-size:16px;}#report-flow-0 p{margin:0;}#report-flow-0 .label{font-family:system-ui;color:#000000;}#report-flow-0 .cluster-label text{fill:#333;}#report-flow-0 .cluster-label span{color:#333;}#report-flow-0 .cluster-label span p{background-color:transparent;}#report-flow-0 .label text,#report-flow-0 span{fill:#000000;color:#000000;}#report-flow-0 .node rect,#report-flow-0 .node circle,#report-flow-0 .node ellipse,#report-flow-0 .node polygon,#report-flow-0 .node path{fill:#eee;stroke:#999;stroke-width:1px;}#report-flow-0 .rough-node .label text,#report-flow-0 .node .label text,#report-flow-0 .image-shape .label,#report-flow-0 .icon-shape .label{text-anchor:middle;}#report-flow-0 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#report-flow-0 .rough-node .label,#report-flow-0 .node .label,#report-flow-0 .image-shape .label,#report-flow-0 .icon-shape .label{text-align:center;}#report-flow-0 .node.clickable{cursor:pointer;}#report-flow-0 .root .anchor path{fill:#666!important;stroke-width:0;stroke:#666;}#report-flow-0 .arrowheadPath{fill:#333333;}#report-flow-0 .edgePath .path{stroke:#666;stroke-width:2.0px;}#report-flow-0 .flowchart-link{stroke:#666;fill:none;}#report-flow-0 .edgeLabel{background-color:white;text-align:center;}#report-flow-0 .edgeLabel p{background-color:white;}#report-flow-0 .edgeLabel rect{opacity:0.5;background-color:white;fill:white;}#report-flow-0 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#report-flow-0 .cluster rect{fill:hsl(0, 0%, 98.9215686275%);stroke:#707070;stroke-width:1px;}#report-flow-0 .cluster text{fill:#333;}#report-flow-0 .cluster span{color:#333;}#report-flow-0 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:system-ui;font-size:12px;background:hsl(-160, 0%, 93.3333333333%);border:1px solid #707070;border-radius:2px;pointer-events:none;z-index:100;}#report-flow-0 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#report-flow-0 rect.text{fill:none;stroke-width:0;}#report-flow-0 .icon-shape,#report-flow-0 .image-shape{background-color:white;text-align:center;}#report-flow-0 .icon-shape p,#report-flow-0 .image-shape p{background-color:white;padding:2px;}#report-flow-0 .icon-shape rect,#report-flow-0 .image-shape rect{opacity:0.5;background-color:white;fill:white;}#report-flow-0 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#report-flow-0 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#report-flow-0 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="report-flow-0_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="report-flow-0_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="report-flow-0_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="report-flow-0_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="report-flow-0_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="report-flow-0_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M86.641,62L86.641,66.167C86.641,70.333,86.641,78.667,94.642,86.709C102.643,94.752,118.645,102.504,126.646,106.38L134.646,110.256" id="L_A_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_C_0" data-points="W3sieCI6ODYuNjQwNjI1LCJ5Ijo2Mn0seyJ4Ijo4Ni42NDA2MjUsInkiOjg3fSx7IngiOjEzOC4yNDYzMTkxMTA1NzY5LCJ5IjoxMTJ9XQ==" marker-end="url(#report-flow-0_flowchart-v2-pointEnd)"></path><path d="M301.32,62L301.32,66.167C301.32,70.333,301.32,78.667,293.319,86.709C285.318,94.752,269.316,102.504,261.315,106.38L253.314,110.256" id="L_B_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_C_0" data-points="W3sieCI6MzAxLjMyMDMxMjUsInkiOjYyfSx7IngiOjMwMS4zMjAzMTI1LCJ5Ijo4N30seyJ4IjoyNDkuNzE0NjE4Mzg5NDIzMSwieSI6MTEyfV0=" marker-end="url(#report-flow-0_flowchart-v2-pointEnd)"></path><path d="M537.352,62L537.352,66.167C537.352,70.333,537.352,78.667,537.352,86.333C537.352,94,537.352,101,537.352,104.5L537.352,108" id="L_D_E_0" class="edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_D_E_0" data-points="W3sieCI6NTM3LjM1MTU2MjUsInkiOjYyfSx7IngiOjUzNy4zNTE1NjI1LCJ5Ijo4N30seyJ4Ijo1MzcuMzUxNTYyNSwieSI6MTEyfV0=" marker-end="url(#report-flow-0_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g><rect class="background" style="stroke: none"></rect></g><g><rect class="background" style="stroke: none"></rect></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel"><g class="label" data-id="L_A_C_0" transform="translate(0, 0)"><text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"></tspan></text></g></g><g class="edgeLabel"><g class="label" data-id="L_B_C_0" transform="translate(0, 0)"><text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"></tspan></text></g></g><g class="edgeLabel"><g class="label" data-id="L_D_E_0" transform="translate(0, 0)"><text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"></tspan></text></g></g></g><g class="nodes"><g class="node default" id="flowchart-A-0" transform="translate(86.640625, 35)"><rect class="basic label-container" style="" x="-78.640625" y="-27" width="157.28125" height="54"></rect><g class="label" style="" transform="translate(-48.640625, -12)"><rect></rect><text x="48.640625" y="12.0" text-anchor="middle" dominant-baseline="central">lithiumInsert</text></g></g><g class="node default" id="flowchart-C-1" transform="translate(193.98046875, 139)"><rect class="basic label-container" style="" x="-78.8671875" y="-27" width="157.734375" height="54"></rect><g class="label" style="" transform="translate(-48.8671875, -12)"><rect></rect><text x="48.8671875" y="12.0" text-anchor="middle" dominant-baseline="central">setCooldown</text></g></g><g class="node default" id="flowchart-B-2" transform="translate(301.3203125, 35)"><rect class="basic label-container" style="" x="-86.0390625" y="-27" width="172.078125" height="54"></rect><g class="label" style="" transform="translate(-56.0390625, -12)"><rect></rect><text x="56.0390625" y="12.0" text-anchor="middle" dominant-baseline="central">tryMoveInItem</text></g></g><g class="node default" id="flowchart-D-4" transform="translate(537.3515625, 35)"><rect class="basic label-container" style="" x="-99.9921875" y="-27" width="199.984375" height="54"></rect><g class="label" style="" transform="translate(-69.9921875, -12)"><rect></rect><text x="69.9921875" y="12.0" text-anchor="middle" dominant-baseline="central">LevelChunk.rebind</text></g></g><g class="node default" id="flowchart-E-5" transform="translate(537.3515625, 139)"><rect class="basic label-container" style="" x="-68.546875" y="-27" width="137.09375" height="54"></rect><g class="label" style="" transform="translate(-38.546875, -12)"><rect></rect><text x="38.546875" y="12.0" text-anchor="middle" dominant-baseline="central">new ticker</text></g></g></g></g></g></svg></div>
+</div>
+<div class="panel">
+<div class="schem-label">AFTER · PROPOSED</div>
+<div class="merbox"><svg xmlns="http://www.w3.org/2000/svg" id="report-flow-1" width="100%" class="flowchart" style="max-width: 545.640625px;" viewBox="0 0 545.640625 278" role="img" aria-roledescription="flowchart-v2" aria-label="Proposed: sender timing and same-owner rebind meet at the receiver delay."><style>#report-flow-1{font-family:system-ui;font-size:16px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#report-flow-1 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#report-flow-1 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#report-flow-1 .error-icon{fill:#552222;}#report-flow-1 .error-text{fill:#552222;stroke:#552222;}#report-flow-1 .edge-thickness-normal{stroke-width:1px;}#report-flow-1 .edge-thickness-thick{stroke-width:3.5px;}#report-flow-1 .edge-pattern-solid{stroke-dasharray:0;}#report-flow-1 .edge-thickness-invisible{stroke-width:0;fill:none;}#report-flow-1 .edge-pattern-dashed{stroke-dasharray:3;}#report-flow-1 .edge-pattern-dotted{stroke-dasharray:2;}#report-flow-1 .marker{fill:#666;stroke:#666;}#report-flow-1 .marker.cross{stroke:#666;}#report-flow-1 svg{font-family:system-ui;font-size:16px;}#report-flow-1 p{margin:0;}#report-flow-1 .label{font-family:system-ui;color:#000000;}#report-flow-1 .cluster-label text{fill:#333;}#report-flow-1 .cluster-label span{color:#333;}#report-flow-1 .cluster-label span p{background-color:transparent;}#report-flow-1 .label text,#report-flow-1 span{fill:#000000;color:#000000;}#report-flow-1 .node rect,#report-flow-1 .node circle,#report-flow-1 .node ellipse,#report-flow-1 .node polygon,#report-flow-1 .node path{fill:#eee;stroke:#999;stroke-width:1px;}#report-flow-1 .rough-node .label text,#report-flow-1 .node .label text,#report-flow-1 .image-shape .label,#report-flow-1 .icon-shape .label{text-anchor:middle;}#report-flow-1 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#report-flow-1 .rough-node .label,#report-flow-1 .node .label,#report-flow-1 .image-shape .label,#report-flow-1 .icon-shape .label{text-align:center;}#report-flow-1 .node.clickable{cursor:pointer;}#report-flow-1 .root .anchor path{fill:#666!important;stroke-width:0;stroke:#666;}#report-flow-1 .arrowheadPath{fill:#333333;}#report-flow-1 .edgePath .path{stroke:#666;stroke-width:2.0px;}#report-flow-1 .flowchart-link{stroke:#666;fill:none;}#report-flow-1 .edgeLabel{background-color:white;text-align:center;}#report-flow-1 .edgeLabel p{background-color:white;}#report-flow-1 .edgeLabel rect{opacity:0.5;background-color:white;fill:white;}#report-flow-1 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#report-flow-1 .cluster rect{fill:hsl(0, 0%, 98.9215686275%);stroke:#707070;stroke-width:1px;}#report-flow-1 .cluster text{fill:#333;}#report-flow-1 .cluster span{color:#333;}#report-flow-1 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:system-ui;font-size:12px;background:hsl(-160, 0%, 93.3333333333%);border:1px solid #707070;border-radius:2px;pointer-events:none;z-index:100;}#report-flow-1 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#report-flow-1 rect.text{fill:none;stroke-width:0;}#report-flow-1 .icon-shape,#report-flow-1 .image-shape{background-color:white;text-align:center;}#report-flow-1 .icon-shape p,#report-flow-1 .image-shape p{background-color:white;padding:2px;}#report-flow-1 .icon-shape rect,#report-flow-1 .image-shape rect{opacity:0.5;background-color:white;fill:white;}#report-flow-1 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#report-flow-1 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#report-flow-1 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="report-flow-1_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="report-flow-1_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="report-flow-1_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="report-flow-1_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="report-flow-1_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="report-flow-1_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M123.805,62L123.805,66.167C123.805,70.333,123.805,78.667,134.789,86.775C145.772,94.883,167.74,102.766,178.724,106.707L189.708,110.649" id="L_A_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_C_0" data-points="W3sieCI6MTIzLjgwNDY4NzUsInkiOjYyfSx7IngiOjEyMy44MDQ2ODc1LCJ5Ijo4N30seyJ4IjoxOTMuNDczMDMxODUwOTYxNTUsInkiOjExMn1d" marker-end="url(#report-flow-1_flowchart-v2-pointEnd)"></path><path d="M413.625,62L413.625,66.167C413.625,70.333,413.625,78.667,402.641,86.775C391.657,94.883,369.689,102.766,358.705,106.707L347.722,110.649" id="L_B_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_C_0" data-points="W3sieCI6NDEzLjYyNSwieSI6NjJ9LHsieCI6NDEzLjYyNSwieSI6ODd9LHsieCI6MzQzLjk1NjY1NTY0OTAzODQ1LCJ5IjoxMTJ9XQ==" marker-end="url(#report-flow-1_flowchart-v2-pointEnd)"></path><path d="M268.715,166L268.715,170.167C268.715,174.333,268.715,182.667,268.715,190.333C268.715,198,268.715,205,268.715,208.5L268.715,212" id="L_C_D_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_D_0" data-points="W3sieCI6MjY4LjcxNDg0Mzc1LCJ5IjoxNjZ9LHsieCI6MjY4LjcxNDg0Mzc1LCJ5IjoxOTF9LHsieCI6MjY4LjcxNDg0Mzc1LCJ5IjoyMTZ9XQ==" marker-end="url(#report-flow-1_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g><rect class="background" style="stroke: none"></rect></g><g><rect class="background" style="stroke: none"></rect></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel"><g class="label" data-id="L_A_C_0" transform="translate(0, 0)"><text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"></tspan></text></g></g><g class="edgeLabel"><g class="label" data-id="L_B_C_0" transform="translate(0, 0)"><text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"></tspan></text></g></g><g class="edgeLabel"><g class="label" data-id="L_C_D_0" transform="translate(0, 0)"><text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"></tspan></text></g></g></g><g class="nodes"><g class="node default" id="flowchart-A-0" transform="translate(123.8046875, 35)"><rect class="basic label-container" style="" x="-115.8046875" y="-27" width="231.609375" height="54"></rect><g class="label" style="" transform="translate(-85.8046875, -12)"><rect></rect><text x="85.8046875" y="12.0" text-anchor="middle" dominant-baseline="central">transfer: sender stamp</text></g></g><g class="node default" id="flowchart-C-1" transform="translate(268.71484375, 139)"><rect class="basic label-container" style="" x="-82.1015625" y="-27" width="164.203125" height="54"></rect><g class="label" style="" transform="translate(-52.1015625, -12)"><rect></rect><text x="52.1015625" y="12.0" text-anchor="middle" dominant-baseline="central">receiver delay</text></g></g><g class="node default" id="flowchart-B-2" transform="translate(413.625, 35)"><rect class="basic label-container" style="" x="-124.015625" y="-27" width="248.03125" height="54"></rect><g class="label" style="" transform="translate(-94.015625, -12)"><rect></rect><text x="94.015625" y="12.0" text-anchor="middle" dominant-baseline="central">rebind: owner + delegate</text></g></g><g class="node default" id="flowchart-D-5" transform="translate(268.71484375, 243)"><rect class="basic label-container" style="" x="-88.0078125" y="-27" width="176.015625" height="54"></rect><g class="label" style="" transform="translate(-58.0078125, -12)"><rect></rect><text x="58.0078125" y="12.0" text-anchor="middle" dominant-baseline="central">keep or replace</text></g></g></g></g></g></svg></div>
+</div>
+</div>
+<p>Two insertion paths know whether the sender ticked; the chunk later needs to rebind the ticker. Fix 07 connects those events. Explore keeping the remaining knowledge of the sleep marker and expiry in the receiver’s delay module.</p>
+<p>Each insertion route acts as an adapter. The seam carries evidence about timing rather than selecting a clock for a test. Exercise its interface by recording when the first item reaches the barrel.</p>
+<div class="wins">
+<p><b>depth / leverage:</b> run one inventory scenario against both routes.</p>
+<p><b>locality:</b> delete the delay owner and both insertion routes must coordinate provenance with the later rebind again.</p>
+</div>
+<div class="files">
+<a href="https://github.com/FurryMileon/lithium/blob/a6adce5b2ebbfbf93d3f87f13dda40b04a511592/common/src/main/java/net/caffeinemc/mods/lithium/mixin/block/hopper/HopperBlockEntityMixin.java"><code>HopperBlockEntityMixin.java · insert</code></a> · <a href="https://github.com/FurryMileon/lithium/blob/a6adce5b2ebbfbf93d3f87f13dda40b04a511592/common/src/main/java/net/caffeinemc/mods/lithium/mixin/world/block_entity_ticking/sleeping/hopper/HopperBlockEntityMixin.java"><code>HopperBlockEntityMixin.java · sleeping</code></a> · <a href="https://github.com/FurryMileon/lithium/blob/a6adce5b2ebbfbf93d3f87f13dda40b04a511592/common/src/main/java/net/caffeinemc/mods/lithium/mixin/world/block_entity_ticking/sleeping/LevelChunkMixin.java"><code>LevelChunkMixin.java</code></a> · <a href="https://github.com/FurryMileon/lithium/blob/a6adce5b2ebbfbf93d3f87f13dda40b04a511592/common/src/main/java/net/caffeinemc/mods/lithium/common/block/entity/SleepUntilTimeBlockEntityTickInvoker.java"><code>SleepUntilTimeBlockEntityTickInvoker.java</code></a>
+</div></article>
+</div>
+<aside class="top"><h3>Top recommendation</h3>
+<p>Start with <a href="https://github.com/FurryMileon/lithium/commit/e38ddbf80822730e554a390a4ae2d24019b2f30f">the inventory invalidation fix</a>: the stall is visible one tick after the item changes. Review comparator arithmetic separately. Neither depends on choosing a new sleep clock.</p></aside><footer class="foot"><a href="https://github.com/FurryMileon/lithium/blob/734dc31a7c8a08109bce799e46f6bae8834920e4/audit/26.3/README.md">English report and replay commands on GitHub</a> · CaffeineMC/lithium @ c9190955<br>Share this HTML file as-is. The text, tables and diagrams work offline; evidence links open GitHub.</footer></main>
+</body>
+</html>
