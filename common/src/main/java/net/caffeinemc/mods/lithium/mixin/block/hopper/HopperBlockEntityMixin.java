@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.caffeinemc.mods.lithium.api.inventory.LithiumCacheableInventory;
 import net.caffeinemc.mods.lithium.api.inventory.LithiumCooldownReceivingInventory;
 import net.caffeinemc.mods.lithium.api.inventory.LithiumInventory;
+import net.caffeinemc.mods.lithium.common.block.entity.SleepUntilTimeBlockEntityTickInvoker;
 import net.caffeinemc.mods.lithium.common.block.entity.SleepingBlockEntity;
 import net.caffeinemc.mods.lithium.common.block.entity.inventory_change_tracking.InventoryChangeListener;
 import net.caffeinemc.mods.lithium.common.block.entity.inventory_change_tracking.InventoryChangeTracker;
@@ -188,6 +189,9 @@ public abstract class HopperBlockEntityMixin extends BlockEntity implements Hopp
                                 k = 7;
                             }
                             receivingHopper.setCooldown(k);
+                            if (receivingHopper.tickedGameTime == Long.MAX_VALUE) {
+                                SleepUntilTimeBlockEntityTickInvoker.onHopperTransfer(receivingHopper, hopperBlockEntity.tickedGameTime);
+                            }
                         }
                         if (insertInventoryHandlesModdedCooldown) {
                             ((LithiumCooldownReceivingInventory) insertInventory).setTransferCooldown(hopperBlockEntity.tickedGameTime);

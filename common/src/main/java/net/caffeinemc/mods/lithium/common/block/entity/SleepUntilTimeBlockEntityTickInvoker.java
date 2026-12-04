@@ -6,8 +6,34 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.TickingBlockEntity;
 import org.jetbrains.annotations.NotNull;
 
-public record SleepUntilTimeBlockEntityTickInvoker(BlockEntity sleepingBlockEntity, long sleepUntilTickExclusive,
-                                                   TickingBlockEntity delegate) implements TickingBlockEntity {
+public final class SleepUntilTimeBlockEntityTickInvoker implements TickingBlockEntity {
+    private final BlockEntity sleepingBlockEntity;
+    private final long sleepUntilTickExclusive;
+    private TickingBlockEntity delegate;
+    private boolean preserveOnRebind;
+
+    public SleepUntilTimeBlockEntityTickInvoker(BlockEntity sleepingBlockEntity, long sleepUntilTickExclusive, TickingBlockEntity delegate) {
+        this.sleepingBlockEntity = sleepingBlockEntity;
+        this.sleepUntilTickExclusive = sleepUntilTickExclusive;
+        this.delegate = delegate;
+    }
+
+    public static void onHopperTransfer(BlockEntity receiver, long senderTickTime) {
+        if (receiver instanceof SleepingBlockEntity sleeping
+                && sleeping.lithium$getTickWrapper().getWrapped() instanceof SleepUntilTimeBlockEntityTickInvoker delay) {
+            // A transfer from the entity phase can precede both hoppers' ticks. In that case
+            // vanilla can assign 7 AND still tick the receiver, so do not insist on skipping it.
+            delay.preserveOnRebind = senderTickTime == delay.sleepUntilTickExclusive - 1;
+        }
+    }
+
+    public TickingBlockEntity rebind(BlockEntity owner, TickingBlockEntity newDelegate) {
+        if (this.preserveOnRebind && owner == this.sleepingBlockEntity && owner.getLevel().getGameTime() < this.sleepUntilTickExclusive) {
+            this.delegate = newDelegate;
+            return this;
+        }
+        return newDelegate;
+    }
 
     @Override
     public void tick() {

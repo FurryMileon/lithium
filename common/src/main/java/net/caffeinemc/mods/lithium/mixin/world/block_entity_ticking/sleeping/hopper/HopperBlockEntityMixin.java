@@ -1,8 +1,12 @@
 package net.caffeinemc.mods.lithium.mixin.world.block_entity_ticking.sleeping.hopper;
 
+import net.caffeinemc.mods.lithium.common.block.entity.SleepUntilTimeBlockEntityTickInvoker;
 import net.caffeinemc.mods.lithium.common.block.entity.SleepingBlockEntity;
 import net.caffeinemc.mods.lithium.mixin.world.block_entity_ticking.sleeping.WrappedBlockEntityTickInvokerAccessor;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.Container;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -86,6 +90,15 @@ public class HopperBlockEntityMixin extends BlockEntity implements SleepingBlock
             return true;
         }
         return false;
+    }
+
+    @Inject(method = "tryMoveInItem", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/level/block/entity/HopperBlockEntity;setCooldown(I)V", shift = At.Shift.AFTER))
+    private static void rememberTransferSource(Container from, Container to, ItemStack stack, int slot, Direction direction, CallbackInfoReturnable<ItemStack> cir) {
+        HopperBlockEntityMixin receiver = (HopperBlockEntityMixin) (Object) to;
+        if (receiver.tickedGameTime == Long.MAX_VALUE && from instanceof HopperBlockEntityMixin sender) {
+            SleepUntilTimeBlockEntityTickInvoker.onHopperTransfer(receiver, sender.tickedGameTime);
+        }
     }
 
     @Inject(
