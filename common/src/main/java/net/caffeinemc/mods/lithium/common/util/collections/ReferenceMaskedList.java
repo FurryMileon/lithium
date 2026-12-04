@@ -63,6 +63,9 @@ public class ReferenceMaskedList<E> extends AbstractList<E> {
 
             @Override
             public E next() {
+                if (this.cachedNext == -1 && !this.hasNext()) {
+                    throw new NoSuchElementException();
+                }
                 int index = this.cachedNext;
                 this.cachedNext = -1;
                 this.nextIndex = index + 1;
@@ -91,7 +94,7 @@ public class ReferenceMaskedList<E> extends AbstractList<E> {
 
     @Override
     public boolean add(E e) {
-        int oldIndex = this.element2Index.put(e, this.allElements.size());
+        int oldIndex = this.element2Index.putIfAbsent(e, this.allElements.size());
         if (oldIndex != -1) {
             throw new IllegalStateException("MaskedList must not contain duplicates! Trying to add " + e + " but it is already present at index " + oldIndex + ". Current size: " + this.allElements.size());
         }
@@ -134,7 +137,7 @@ public class ReferenceMaskedList<E> extends AbstractList<E> {
             throw new IndexOutOfBoundsException(index);
         }
 
-        int i = 0;
+        int i = -1;
         while (index >= 0) {
             index--;
             i = this.visibleMask.nextSetBit(i + 1);

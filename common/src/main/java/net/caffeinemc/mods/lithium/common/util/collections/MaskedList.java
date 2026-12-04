@@ -63,10 +63,10 @@ public class MaskedList<E> extends AbstractList<E> {
 
             @Override
             public E next() {
-                int index = this.cachedNext;
-                if (index == -1 && !this.hasNext()) {
+                if (this.cachedNext == -1 && !this.hasNext()) {
                     throw new NoSuchElementException();
                 }
+                int index = this.cachedNext;
                 this.cachedNext = -1;
                 this.nextIndex = index + 1;
                 return MaskedList.this.allElements.get(index);
