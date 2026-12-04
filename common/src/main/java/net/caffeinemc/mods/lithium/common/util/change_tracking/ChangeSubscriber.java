@@ -115,6 +115,11 @@ public interface ChangeSubscriber<T> {
         void lithium$notifyCount(T publisher, int subscriberData, int newCount);
     }
 
+    interface ComponentChangeSubscriber<T> extends ChangeSubscriber<T> {
+        /** Called after the new components are visible; bulk changes may include the stack limit. */
+        void lithium$notifyAfterComponentChange(T publisher, int subscriberData, boolean mayChangeStackLimit);
+    }
+
     interface EnchantmentSubscriber<T> extends ChangeSubscriber<T> {
 
         /**
@@ -125,7 +130,7 @@ public interface ChangeSubscriber<T> {
         void lithium$notifyAfterEnchantmentChange(T publisher, int subscriberData);
     }
 
-    class Multi<T> implements CountChangeSubscriber<T>, EnchantmentSubscriber<T> {
+    class Multi<T> implements CountChangeSubscriber<T>, EnchantmentSubscriber<T>, ComponentChangeSubscriber<T> {
         private final ArrayList<ChangeSubscriber<T>> subscribers;
         private final IntArrayList subscriberDatas;
 
@@ -173,6 +178,15 @@ public interface ChangeSubscriber<T> {
                     }
                 }
                 return -1;
+            }
+        }
+
+        @Override
+        public void lithium$notifyAfterComponentChange(T publisher, int subscriberData, boolean mayChangeStackLimit) {
+            for (int i = 0; i < this.subscribers.size(); i++) {
+                if (this.subscribers.get(i) instanceof ComponentChangeSubscriber<T> subscriber) {
+                    subscriber.lithium$notifyAfterComponentChange(publisher, this.subscriberDatas.getInt(i), mayChangeStackLimit);
+                }
             }
         }
 

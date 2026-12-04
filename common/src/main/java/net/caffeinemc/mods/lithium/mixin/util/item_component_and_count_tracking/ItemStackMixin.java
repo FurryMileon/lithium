@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ItemStack.class)
-public abstract class ItemStackMixin implements ChangePublisher<ItemStack>, ChangeSubscriber<PatchedDataComponentMap> {
+public abstract class ItemStackMixin implements ChangePublisher<ItemStack>, ChangeSubscriber.ComponentChangeSubscriber<PatchedDataComponentMap> {
 
     @Shadow
     @Final
@@ -140,6 +140,13 @@ public abstract class ItemStackMixin implements ChangePublisher<ItemStack>, Chan
 
         if (this.subscriber != null) {
             this.subscriber.lithium$notify((ItemStack) (Object) this, this.subscriberData);
+        }
+    }
+
+    @Override
+    public void lithium$notifyAfterComponentChange(PatchedDataComponentMap publisher, int subscriberData, boolean mayChangeStackLimit) {
+        if (this.subscriber instanceof ChangeSubscriber.ComponentChangeSubscriber<ItemStack> subscriber) {
+            subscriber.lithium$notifyAfterComponentChange((ItemStack) (Object) this, this.subscriberData, mayChangeStackLimit);
         }
     }
 
