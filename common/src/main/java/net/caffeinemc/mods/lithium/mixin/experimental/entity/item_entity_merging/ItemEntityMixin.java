@@ -36,9 +36,14 @@ public abstract class ItemEntityMixin extends Entity {
             )
     )
     private List<ItemEntity> getItems(Level world, Class<ItemEntity> itemEntityClass, AABB box, Predicate<ItemEntity> predicate) {
-        EntitySectionStorage<Entity> cache = WorldHelper.getEntityCacheOrNull(world);
-        if (cache != null) {
-            return consumeItemEntitiesForMerge(cache, (ItemEntity) (Object) this, box, predicate);
+        ItemEntity searchingEntity = (ItemEntity) (Object) this;
+        // Vanilla caps the receiving stack at 64. Above that limit, a merge can leave both entities alive
+        // or update age and pickup delay without moving an item.
+        if (searchingEntity.getItem().getMaxStackSize() <= 64) {
+            EntitySectionStorage<Entity> cache = WorldHelper.getEntityCacheOrNull(world);
+            if (cache != null) {
+                return consumeItemEntitiesForMerge(cache, searchingEntity, box, predicate);
+            }
         }
 
         return world.getEntitiesOfClass(itemEntityClass, box, predicate);

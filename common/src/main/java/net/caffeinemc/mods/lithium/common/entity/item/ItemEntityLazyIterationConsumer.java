@@ -60,33 +60,16 @@ public class ItemEntityLazyIterationConsumer implements AbortableIterationConsum
         return Continuation.CONTINUE;
     }
 
-    /**
-     * This method is a copies the merging logic from ItemEntity but without applying the changes.
-     * Here the number of items transferred between the two item entities is calculated after
-     * the two item entities have been determined to be mergeable.
-     */
+    // ItemEntity.tryToMerge, using the count after the previously accepted merges.
     private static int predictReceivedItemCount(ItemEntity thisEntity, ItemStack thisStack, int adjustedStackCount, ItemEntity otherEntity) {
-        ItemStack otherStack;
-        if (Objects.equals(((ItemEntityAccessor) thisEntity).lithium$getOwner(), ((ItemEntityAccessor) otherEntity).lithium$getOwner())
-                && ItemEntity.areMergable(thisStack, otherStack = otherEntity.getItem())) {
-            if (otherStack.getCount() < adjustedStackCount) {
-                    return getTransferAmount(thisStack.getMaxStackSize(), adjustedStackCount, otherStack.getCount());
-//                return otherStack.getCount(); //This would make sense, but vanilla actually limits the transfer to 64 items.
-                // The itemEntity.canMerge call above ensures that in normal circumstances the entire stack is transferred.
-                // When the stack has a custom max stack size > 64, at most 64 items are transferred.
-            } else {
-                    return -getTransferAmount(otherStack.getMaxStackSize(), otherStack.getCount(), adjustedStackCount);
-//                return -adjustedStackCount;
-            }
+        ItemStack otherStack = otherEntity.getItem();
+        int otherCount = otherStack.getCount();
+        if (adjustedStackCount + otherCount > otherStack.getMaxStackSize()
+                || !ItemStack.isSameItemSameComponents(thisStack, otherStack)
+                || !Objects.equals(((ItemEntityAccessor) thisEntity).lithium$getOwner(), ((ItemEntityAccessor) otherEntity).lithium$getOwner())) {
+            return 0;
         }
-        return 0;
-    }
-
-    /**
-     * This method is a copies the merging logic from ItemEntity but without applying the changes.
-     * Here the number of items transferred between the two item entities is calculated.
-     */
-    private static int getTransferAmount(int maxCount, int targetStackCount, int sourceStackCount) {
-        return Math.min(Math.min(maxCount, 64) - targetStackCount, sourceStackCount);
+        // For stack limits <= 64 the entire smaller stack moves; on a tie the searching entity is removed.
+        return otherCount < adjustedStackCount ? otherCount : -adjustedStackCount;
     }
 }
