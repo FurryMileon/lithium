@@ -4,6 +4,7 @@ import net.caffeinemc.mods.lithium.api.inventory.LithiumTransferConditionInvento
 import net.caffeinemc.mods.lithium.common.util.DirectionConstants;
 import net.caffeinemc.mods.lithium.common.world.WorldHelper;
 import net.caffeinemc.mods.lithium.common.world.blockentity.BlockEntityGetter;
+import net.caffeinemc.mods.lithium.mixin.block.hopper.CompoundContainerAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
@@ -69,13 +70,16 @@ public class HopperHelper {
         return false;
     }
 
-    private static int calculateReducedSignalStrength(float contentWeight, int inventorySize, int inventoryMaxCountPerStack, int numOccupiedSlots, int itemStackCount, int itemStackMaxCount) {
-        //contentWeight adaption can include rounding error for non-power of 2 max stack sizes, which do not exist in vanilla anyways
-        int maxStackSize = Math.min(inventoryMaxCountPerStack, itemStackMaxCount);
-        int newNumOccupiedSlots = numOccupiedSlots - (itemStackCount == 1 ? 1 : 0);
-        float newContentWeight = contentWeight - (1f / (float) maxStackSize);
-        newContentWeight /= (float) inventorySize;
-        return Mth.floor(newContentWeight * 14.0F) + (newNumOccupiedSlots > 0 ? 1 : 0);
+    private static float calculateReducedContentWeight(LithiumStackList stacks, int size, int containerMaxStackSize, int reducedSlot) {
+        float weight = 0.0F;
+        for (int i = 0; i < size; i++) {
+            ItemStack stack = stacks.get(i);
+            if (!stack.isEmpty()) {
+                int count = stack.getCount() - (i == reducedSlot ? 1 : 0);
+                weight += (float) count / Math.min(containerMaxStackSize, stack.getMaxStackSize());
+            }
+        }
+        return weight;
     }
 
     public static ComparatorUpdatePattern determineComparatorUpdatePattern(Container from, LithiumStackList fromStackList, @Nullable CompoundContainer parentInventory, @Nullable LithiumDoubleStackList parentStackList) {
@@ -85,22 +89,26 @@ public class HopperHelper {
 
         Container measuredContainer = parentInventory != null ? parentInventory : from;
         LithiumStackList measuredStackList = parentStackList != null ? parentStackList : fromStackList;
-        //calculate the signal strength of the inventory, but also keep the content weight variable
-        float contentWeight = 0f;
-        int numOccupiedSlots = 0;
-
-        for (int j = 0; j < measuredContainer.getContainerSize(); ++j) {
+        int size = measuredContainer.getContainerSize();
+        int containerMaxStackSize = measuredContainer.getMaxStackSize();
+        float contentWeight = 0.0F;
+        int largestDenominator = 1;
+        boolean dyadicWeights = true;
+        for (int j = 0; j < size; ++j) {
             ItemStack itemStack = measuredStackList.get(j);
             if (!itemStack.isEmpty()) {
-                int maxStackSize = Math.min(measuredContainer.getMaxStackSize(), itemStack.getMaxStackSize());
+                int maxStackSize = Math.min(containerMaxStackSize, itemStack.getMaxStackSize());
                 contentWeight += itemStack.getCount() / (float) maxStackSize;
-                ++numOccupiedSlots;
+                largestDenominator = Math.max(largestDenominator, maxStackSize);
+                dyadicWeights &= Mth.isPowerOfTwo(maxStackSize);
             }
         }
-        float f = contentWeight;
-        f /= (float) measuredContainer.getContainerSize();
-        int originalSignalStrength = Mth.floor(f * 14.0F) + (numOccupiedSlots > 0 ? 1 : 0);
-        //TODO as non-power of two max stack sizes can exist via components, this calculation needs a fallback or change.
+        int originalSignalStrength = Mth.lerpDiscrete(contentWeight / size, 0, 15);
+        // All partial sums are exact multiples of 1/largestDenominator that fit in a float's 24-bit significand.
+        // Otherwise removing a term from the rounded total need not match adding the reduced terms in slot order.
+        boolean canSubtract = dyadicWeights && contentWeight * largestDenominator < (1 << 24);
+        int slotOffset = !canSubtract && parentInventory != null && ((CompoundContainerAccessor) parentInventory).getSecond() == from
+                ? size - from.getContainerSize() : 0;
 
         ComparatorUpdatePattern updatePattern = ComparatorUpdatePattern.NO_UPDATE;
         //check the signal strength change when failing to extract from each slot
@@ -111,7 +119,10 @@ public class HopperHelper {
             int fromSlot = availableSlots != null ? availableSlots[i] : i;
             ItemStack itemStack = fromStackList.get(fromSlot);
             if (!itemStack.isEmpty() && (sidedInventory == null || sidedInventory.canTakeItemThroughFace(fromSlot, itemStack, Direction.DOWN))) {
-                int newSignalStrength = calculateReducedSignalStrength(contentWeight, measuredContainer.getContainerSize(), measuredContainer.getMaxStackSize(), numOccupiedSlots, itemStack.getCount(), itemStack.getMaxStackSize());
+                float reducedWeight = canSubtract
+                        ? contentWeight - 1.0F / Math.min(containerMaxStackSize, itemStack.getMaxStackSize())
+                        : calculateReducedContentWeight(measuredStackList, size, containerMaxStackSize, slotOffset + fromSlot);
+                int newSignalStrength = Mth.lerpDiscrete(reducedWeight / size, 0, 15);
                 if (newSignalStrength != originalSignalStrength) {
                     updatePattern = updatePattern.thenDecrementUpdateIncrementUpdate();
                 } else {
