@@ -1,0 +1,26 @@
+ADD tick=2236 ticking=true active=-1 pending=0 wrapper=#196 net.minecraft.world.level.block.entity.SculkShriekerBlockEntity @8,71,2
+net.minecraft.world.level.block.SculkBlock.attemptUseCharge:41
+net.minecraft.world.level.block.SculkSpreader$ChargeCursor.update:233
+net.minecraft.world.level.block.SculkSpreader.updateCursors:358
+net.minecraft.world.level.block.entity.SculkCatalystBlockEntity.serverTick:38
+net.minecraft.world.level.Level.tickBlockEntities:475
+ADD tick=3675 ticking=false active=3 pending=-1 wrapper=#248 net.minecraft.world.level.block.entity.SculkSensorBlockEntity @3,71,9
+net.minecraft.world.level.block.CommandBlock.tick:104
+net.minecraft.server.level.ServerLevel.tickBlock:851
+ADD tick=3675 ticking=false active=4 pending=-1 wrapper=#258 net.minecraft.world.level.block.piston.PistonMovingBlockEntity @11,70,9
+net.minecraft.server.level.ServerLevel.runBlockEvents:1244
+ADD tick=3675 ticking=false active=5 pending=-1 wrapper=#264 net.minecraft.world.level.block.piston.PistonMovingBlockEntity @10,70,9
+net.minecraft.server.level.ServerLevel.runBlockEvents:1244
+ADD tick=4614 ticking=false active=3 pending=-1 wrapper=#342 net.minecraft.world.level.block.entity.SculkSensorBlockEntity @6,70,9
+net.minecraft.world.entity.item.FallingBlockEntity.tick:202
+net.minecraft.server.level.ServerLevel.tickNonPassenger:860
+ADD tick=6171 ticking=true active=-1 pending=0 wrapper=#455 net.minecraft.world.level.block.entity.HopperBlockEntity @11,82,11
+net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.placeInWorld:280
+net.minecraft.world.level.block.entity.StructureBlockEntity.placeStructure:424
+net.minecraft.world.level.block.entity.StructureBlockEntity.placeStructure:399
+net.minecraft.world.level.block.StructureBlock.trigger:88
+net.minecraft.world.level.block.piston.PistonMovingBlockEntity.tick:334
+net.minecraft.world.level.Level.tickBlockEntities:475
+ADD tick=6172 ticking=false active=9 pending=-1 wrapper=#470 net.minecraft.world.level.block.entity.HopperBlockEntity @12,82,11
+net.minecraft.world.level.block.CommandBlock.tick:94
+net.minecraft.server.level.ServerLevel.tickBlock:851

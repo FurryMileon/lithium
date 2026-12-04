@@ -1,0 +1,1108 @@
+[
+  {
+    "t": 0,
+    "x": 3,
+    "z": 2,
+    "cooldown": 7,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 0,
+    "x": 3,
+    "z": 6,
+    "cooldown": 7,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 0,
+    "x": 3,
+    "z": 10,
+    "cooldown": 7,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 0,
+    "x": 3,
+    "z": 14,
+    "cooldown": 7,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 0,
+    "x": 4,
+    "z": 2,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 0,
+    "x": 4,
+    "z": 6,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 0,
+    "x": 4,
+    "z": 10,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 0,
+    "x": 4,
+    "z": 14,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 0,
+    "x": 9,
+    "z": 2,
+    "cooldown": 7,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 0,
+    "x": 9,
+    "z": 6,
+    "cooldown": 7,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 0,
+    "x": 9,
+    "z": 10,
+    "cooldown": 7,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 0,
+    "x": 9,
+    "z": 14,
+    "cooldown": 9,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 0,
+    "x": 10,
+    "z": 2,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:cobblestone\", count: 1}]"
+  },
+  {
+    "t": 0,
+    "x": 10,
+    "z": 6,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 0,
+    "x": 10,
+    "z": 10,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 0,
+    "x": 10,
+    "z": 14,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 1,
+    "x": 3,
+    "z": 2,
+    "cooldown": 6,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 1,
+    "x": 3,
+    "z": 6,
+    "cooldown": 6,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 1,
+    "x": 3,
+    "z": 10,
+    "cooldown": 8,
+    "items": "[]"
+  },
+  {
+    "t": 1,
+    "x": 4,
+    "z": 2,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 1,
+    "x": 4,
+    "z": 6,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 1,
+    "x": 4,
+    "z": 10,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:gold_ingot\", count: 1}]"
+  },
+  {
+    "t": 1,
+    "x": 4,
+    "z": 14,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 1,
+    "x": 9,
+    "z": 2,
+    "cooldown": 6,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 1,
+    "x": 9,
+    "z": 6,
+    "cooldown": 6,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 1,
+    "x": 9,
+    "z": 10,
+    "cooldown": 6,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 1,
+    "x": 9,
+    "z": 14,
+    "cooldown": 8,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 1,
+    "x": 10,
+    "z": 2,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:cobblestone\", count: 1}]"
+  },
+  {
+    "t": 1,
+    "x": 10,
+    "z": 6,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 1,
+    "x": 10,
+    "z": 10,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 1,
+    "x": 10,
+    "z": 14,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 2,
+    "x": 3,
+    "z": 2,
+    "cooldown": 5,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 2,
+    "x": 3,
+    "z": 6,
+    "cooldown": 5,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 2,
+    "x": 3,
+    "z": 10,
+    "cooldown": 7,
+    "items": "[]"
+  },
+  {
+    "t": 2,
+    "x": 4,
+    "z": 2,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 2,
+    "x": 4,
+    "z": 6,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 2,
+    "x": 4,
+    "z": 10,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:gold_ingot\", count: 1}]"
+  },
+  {
+    "t": 2,
+    "x": 4,
+    "z": 14,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 2,
+    "x": 9,
+    "z": 2,
+    "cooldown": 5,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 2,
+    "x": 9,
+    "z": 6,
+    "cooldown": 5,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 2,
+    "x": 9,
+    "z": 10,
+    "cooldown": 5,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 2,
+    "x": 9,
+    "z": 14,
+    "cooldown": 7,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 2,
+    "x": 10,
+    "z": 2,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:cobblestone\", count: 1}]"
+  },
+  {
+    "t": 2,
+    "x": 10,
+    "z": 6,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 2,
+    "x": 10,
+    "z": 10,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 2,
+    "x": 10,
+    "z": 14,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 3,
+    "x": 3,
+    "z": 2,
+    "cooldown": 4,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 3,
+    "x": 3,
+    "z": 6,
+    "cooldown": 4,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 3,
+    "x": 3,
+    "z": 10,
+    "cooldown": 6,
+    "items": "[]"
+  },
+  {
+    "t": 3,
+    "x": 3,
+    "z": 14,
+    "cooldown": 8,
+    "items": "[]"
+  },
+  {
+    "t": 3,
+    "x": 4,
+    "z": 2,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 3,
+    "x": 4,
+    "z": 6,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 3,
+    "x": 4,
+    "z": 10,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:gold_ingot\", count: 1}]"
+  },
+  {
+    "t": 3,
+    "x": 4,
+    "z": 14,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:copper_ingot\", count: 1}]"
+  },
+  {
+    "t": 3,
+    "x": 9,
+    "z": 2,
+    "cooldown": 4,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 3,
+    "x": 9,
+    "z": 6,
+    "cooldown": 4,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 3,
+    "x": 9,
+    "z": 10,
+    "cooldown": 4,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 3,
+    "x": 9,
+    "z": 14,
+    "cooldown": 6,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 3,
+    "x": 10,
+    "z": 2,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:cobblestone\", count: 1}]"
+  },
+  {
+    "t": 3,
+    "x": 10,
+    "z": 6,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 3,
+    "x": 10,
+    "z": 10,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 3,
+    "x": 10,
+    "z": 14,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 4,
+    "x": 3,
+    "z": 2,
+    "cooldown": 3,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 4,
+    "x": 3,
+    "z": 6,
+    "cooldown": 3,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 4,
+    "x": 3,
+    "z": 10,
+    "cooldown": 5,
+    "items": "[]"
+  },
+  {
+    "t": 4,
+    "x": 3,
+    "z": 14,
+    "cooldown": 7,
+    "items": "[]"
+  },
+  {
+    "t": 4,
+    "x": 4,
+    "z": 2,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 4,
+    "x": 4,
+    "z": 6,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 4,
+    "x": 4,
+    "z": 10,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:gold_ingot\", count: 1}]"
+  },
+  {
+    "t": 4,
+    "x": 4,
+    "z": 14,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:copper_ingot\", count: 1}]"
+  },
+  {
+    "t": 4,
+    "x": 9,
+    "z": 2,
+    "cooldown": 3,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 4,
+    "x": 9,
+    "z": 6,
+    "cooldown": 3,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 4,
+    "x": 9,
+    "z": 10,
+    "cooldown": 3,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 4,
+    "x": 9,
+    "z": 14,
+    "cooldown": 5,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 4,
+    "x": 10,
+    "z": 2,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:cobblestone\", count: 1}]"
+  },
+  {
+    "t": 4,
+    "x": 10,
+    "z": 6,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 4,
+    "x": 10,
+    "z": 10,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 4,
+    "x": 10,
+    "z": 14,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 5,
+    "x": 3,
+    "z": 2,
+    "cooldown": 2,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 5,
+    "x": 3,
+    "z": 6,
+    "cooldown": 2,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 5,
+    "x": 3,
+    "z": 10,
+    "cooldown": 4,
+    "items": "[]"
+  },
+  {
+    "t": 5,
+    "x": 3,
+    "z": 14,
+    "cooldown": 6,
+    "items": "[]"
+  },
+  {
+    "t": 5,
+    "x": 4,
+    "z": 2,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 5,
+    "x": 4,
+    "z": 6,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 5,
+    "x": 4,
+    "z": 10,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:gold_ingot\", count: 1}]"
+  },
+  {
+    "t": 5,
+    "x": 4,
+    "z": 14,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:copper_ingot\", count: 1}]"
+  },
+  {
+    "t": 5,
+    "x": 9,
+    "z": 2,
+    "cooldown": 2,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 5,
+    "x": 9,
+    "z": 6,
+    "cooldown": 2,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 5,
+    "x": 9,
+    "z": 10,
+    "cooldown": 2,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 5,
+    "x": 9,
+    "z": 14,
+    "cooldown": 4,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 5,
+    "x": 10,
+    "z": 2,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:cobblestone\", count: 1}]"
+  },
+  {
+    "t": 5,
+    "x": 10,
+    "z": 6,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 5,
+    "x": 10,
+    "z": 10,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 5,
+    "x": 10,
+    "z": 14,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 6,
+    "x": 3,
+    "z": 2,
+    "cooldown": 1,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 6,
+    "x": 3,
+    "z": 6,
+    "cooldown": 1,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 6,
+    "x": 3,
+    "z": 10,
+    "cooldown": 3,
+    "items": "[]"
+  },
+  {
+    "t": 6,
+    "x": 3,
+    "z": 14,
+    "cooldown": 5,
+    "items": "[]"
+  },
+  {
+    "t": 6,
+    "x": 4,
+    "z": 2,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 6,
+    "x": 4,
+    "z": 6,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 6,
+    "x": 4,
+    "z": 10,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:gold_ingot\", count: 1}]"
+  },
+  {
+    "t": 6,
+    "x": 4,
+    "z": 14,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:copper_ingot\", count: 1}]"
+  },
+  {
+    "t": 6,
+    "x": 9,
+    "z": 2,
+    "cooldown": 1,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 6,
+    "x": 9,
+    "z": 6,
+    "cooldown": 1,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 6,
+    "x": 9,
+    "z": 10,
+    "cooldown": 1,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 6,
+    "x": 9,
+    "z": 14,
+    "cooldown": 3,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 6,
+    "x": 10,
+    "z": 2,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:cobblestone\", count: 1}]"
+  },
+  {
+    "t": 6,
+    "x": 10,
+    "z": 6,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 6,
+    "x": 10,
+    "z": 10,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 6,
+    "x": 10,
+    "z": 14,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 7,
+    "x": 3,
+    "z": 2,
+    "cooldown": 8,
+    "items": "[]"
+  },
+  {
+    "t": 7,
+    "x": 3,
+    "z": 6,
+    "cooldown": 8,
+    "items": "[]"
+  },
+  {
+    "t": 7,
+    "x": 3,
+    "z": 10,
+    "cooldown": 2,
+    "items": "[]"
+  },
+  {
+    "t": 7,
+    "x": 3,
+    "z": 14,
+    "cooldown": 4,
+    "items": "[]"
+  },
+  {
+    "t": 7,
+    "x": 4,
+    "z": 2,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 7,
+    "x": 4,
+    "z": 6,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 7,
+    "x": 4,
+    "z": 10,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:gold_ingot\", count: 1}]"
+  },
+  {
+    "t": 7,
+    "x": 4,
+    "z": 14,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:copper_ingot\", count: 1}]"
+  },
+  {
+    "t": 7,
+    "x": 9,
+    "z": 2,
+    "cooldown": 8,
+    "items": "[]"
+  },
+  {
+    "t": 7,
+    "x": 9,
+    "z": 6,
+    "cooldown": 8,
+    "items": "[]"
+  },
+  {
+    "t": 7,
+    "x": 9,
+    "z": 10,
+    "cooldown": 8,
+    "items": "[]"
+  },
+  {
+    "t": 7,
+    "x": 9,
+    "z": 14,
+    "cooldown": 2,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 7,
+    "x": 10,
+    "z": 2,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:cobblestone\", count: 1}, {Slot: 1b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 7,
+    "x": 10,
+    "z": 6,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 7,
+    "x": 10,
+    "z": 10,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 7,
+    "x": 10,
+    "z": 14,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 8,
+    "x": 3,
+    "z": 2,
+    "cooldown": 7,
+    "items": "[]"
+  },
+  {
+    "t": 8,
+    "x": 3,
+    "z": 6,
+    "cooldown": 7,
+    "items": "[]"
+  },
+  {
+    "t": 8,
+    "x": 3,
+    "z": 10,
+    "cooldown": 1,
+    "items": "[]"
+  },
+  {
+    "t": 8,
+    "x": 3,
+    "z": 14,
+    "cooldown": 3,
+    "items": "[]"
+  },
+  {
+    "t": 8,
+    "x": 4,
+    "z": 2,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 8,
+    "x": 4,
+    "z": 6,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 8,
+    "x": 4,
+    "z": 10,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:gold_ingot\", count: 1}]"
+  },
+  {
+    "t": 8,
+    "x": 4,
+    "z": 14,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:copper_ingot\", count: 1}]"
+  },
+  {
+    "t": 8,
+    "x": 9,
+    "z": 2,
+    "cooldown": 7,
+    "items": "[]"
+  },
+  {
+    "t": 8,
+    "x": 9,
+    "z": 6,
+    "cooldown": 7,
+    "items": "[]"
+  },
+  {
+    "t": 8,
+    "x": 9,
+    "z": 10,
+    "cooldown": 7,
+    "items": "[]"
+  },
+  {
+    "t": 8,
+    "x": 9,
+    "z": 14,
+    "cooldown": 1,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 8,
+    "x": 10,
+    "z": 2,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:cobblestone\", count: 1}, {Slot: 1b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 8,
+    "x": 10,
+    "z": 6,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 8,
+    "x": 10,
+    "z": 10,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 8,
+    "x": 10,
+    "z": 14,
+    "cooldown": null,
+    "items": "[]"
+  },
+  {
+    "t": 9,
+    "x": 3,
+    "z": 2,
+    "cooldown": 6,
+    "items": "[]"
+  },
+  {
+    "t": 9,
+    "x": 3,
+    "z": 6,
+    "cooldown": 6,
+    "items": "[]"
+  },
+  {
+    "t": 9,
+    "x": 3,
+    "z": 10,
+    "cooldown": 0,
+    "items": "[]"
+  },
+  {
+    "t": 9,
+    "x": 3,
+    "z": 14,
+    "cooldown": 2,
+    "items": "[]"
+  },
+  {
+    "t": 9,
+    "x": 4,
+    "z": 2,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 9,
+    "x": 4,
+    "z": 6,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 9,
+    "x": 4,
+    "z": 10,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:gold_ingot\", count: 1}]"
+  },
+  {
+    "t": 9,
+    "x": 4,
+    "z": 14,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:copper_ingot\", count: 1}]"
+  },
+  {
+    "t": 9,
+    "x": 9,
+    "z": 2,
+    "cooldown": 6,
+    "items": "[]"
+  },
+  {
+    "t": 9,
+    "x": 9,
+    "z": 6,
+    "cooldown": 6,
+    "items": "[]"
+  },
+  {
+    "t": 9,
+    "x": 9,
+    "z": 10,
+    "cooldown": 6,
+    "items": "[]"
+  },
+  {
+    "t": 9,
+    "x": 9,
+    "z": 14,
+    "cooldown": 8,
+    "items": "[]"
+  },
+  {
+    "t": 9,
+    "x": 10,
+    "z": 2,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:cobblestone\", count: 1}, {Slot: 1b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 9,
+    "x": 10,
+    "z": 6,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 9,
+    "x": 10,
+    "z": 10,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  },
+  {
+    "t": 9,
+    "x": 10,
+    "z": 14,
+    "cooldown": null,
+    "items": "[{Slot: 0b, id: \"minecraft:iron_ingot\", count: 1}]"
+  }
+]

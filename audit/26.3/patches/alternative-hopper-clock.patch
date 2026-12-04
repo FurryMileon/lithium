@@ -1,0 +1,139 @@
+diff --git a/common/src/main/java/net/caffeinemc/mods/lithium/common/block/entity/SleepUntilTimeBlockEntityTickInvoker.java b/common/src/main/java/net/caffeinemc/mods/lithium/common/block/entity/SleepUntilTimeBlockEntityTickInvoker.java
+deleted file mode 100644
+index f2a472ea..00000000
+--- a/common/src/main/java/net/caffeinemc/mods/lithium/common/block/entity/SleepUntilTimeBlockEntityTickInvoker.java
++++ /dev/null
+@@ -1,37 +0,0 @@
+-package net.caffeinemc.mods.lithium.common.block.entity;
+-
+-import net.minecraft.core.BlockPos;
+-import net.minecraft.core.registries.BuiltInRegistries;
+-import net.minecraft.world.level.block.entity.BlockEntity;
+-import net.minecraft.world.level.block.entity.TickingBlockEntity;
+-import org.jetbrains.annotations.NotNull;
+-
+-public record SleepUntilTimeBlockEntityTickInvoker(BlockEntity sleepingBlockEntity, long sleepUntilTickExclusive,
+-                                                   TickingBlockEntity delegate) implements TickingBlockEntity {
+-
+-    @Override
+-    public void tick() {
+-        //noinspection ConstantConditions
+-        long tickTime = this.sleepingBlockEntity.getLevel().getGameTime();
+-        if (tickTime >= this.sleepUntilTickExclusive) {
+-            ((SleepingBlockEntity) this.sleepingBlockEntity).setTicker(this.delegate);
+-            this.delegate.tick();
+-        }
+-    }
+-
+-    @Override
+-    public boolean isRemoved() {
+-        return this.sleepingBlockEntity.isRemoved();
+-    }
+-
+-    @Override
+-    public @NotNull BlockPos getPos() {
+-        return this.sleepingBlockEntity.getBlockPos();
+-    }
+-
+-    @Override
+-    public @NotNull String getType() {
+-        //noinspection ConstantConditions
+-        return BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(this.sleepingBlockEntity.getType()).toString();
+-    }
+-}
+diff --git a/common/src/main/java/net/caffeinemc/mods/lithium/common/block/entity/SleepingBlockEntity.java b/common/src/main/java/net/caffeinemc/mods/lithium/common/block/entity/SleepingBlockEntity.java
+index abc02169..5e0b99e1 100644
+--- a/common/src/main/java/net/caffeinemc/mods/lithium/common/block/entity/SleepingBlockEntity.java
++++ b/common/src/main/java/net/caffeinemc/mods/lithium/common/block/entity/SleepingBlockEntity.java
+@@ -2,8 +2,6 @@ package net.caffeinemc.mods.lithium.common.block.entity;
+ 
+ import net.caffeinemc.mods.lithium.mixin.world.block_entity_ticking.sleeping.WrappedBlockEntityTickInvokerAccessor;
+ import net.minecraft.core.BlockPos;
+-import net.minecraft.world.level.Level;
+-import net.minecraft.world.level.block.entity.BlockEntity;
+ import net.minecraft.world.level.block.entity.TickingBlockEntity;
+ 
+ public interface SleepingBlockEntity {
+@@ -46,22 +44,6 @@ public interface SleepingBlockEntity {
+         return true;
+     }
+ 
+-    /**
+-     * To achieve correct timings after waking up the block entity with another block entity, force skipping the block entity ticking for the current tick.
+-     * This is currently used to make sure hoppers that receive an item and thus go into cooldown handle the cooldown
+-     * correctly with all possible ticking orders of hoppers.
+-     */
+-    default void sleepOnlyCurrentTick() {
+-        TickingBlockEntity sleepingTicker = this.lithium$getSleepingTicker();
+-        WrappedBlockEntityTickInvokerAccessor tickWrapper = this.lithium$getTickWrapper();
+-        if (sleepingTicker == null) {
+-            sleepingTicker = tickWrapper.getWrapped();
+-        }
+-        Level world = ((BlockEntity) this).getLevel();
+-        tickWrapper.callSetWrapped(new SleepUntilTimeBlockEntityTickInvoker((BlockEntity) this, world.getGameTime() + 1, sleepingTicker));
+-        this.lithium$setSleepingTicker(null); //Important: Prevents anything else from waking up this block entity
+-    }
+-
+     default void wakeUpNow() {
+         TickingBlockEntity sleepingTicker = this.lithium$getSleepingTicker();
+         if (sleepingTicker == null) {
+diff --git a/common/src/main/java/net/caffeinemc/mods/lithium/mixin/world/block_entity_ticking/sleeping/hopper/HopperBlockEntityMixin.java b/common/src/main/java/net/caffeinemc/mods/lithium/mixin/world/block_entity_ticking/sleeping/hopper/HopperBlockEntityMixin.java
+index 87beba54..d773b2c8 100644
+--- a/common/src/main/java/net/caffeinemc/mods/lithium/mixin/world/block_entity_ticking/sleeping/hopper/HopperBlockEntityMixin.java
++++ b/common/src/main/java/net/caffeinemc/mods/lithium/mixin/world/block_entity_ticking/sleeping/hopper/HopperBlockEntityMixin.java
+@@ -22,9 +22,6 @@ import java.util.function.BooleanSupplier;
+ @Mixin(HopperBlockEntity.class)
+ public class HopperBlockEntityMixin extends BlockEntity implements SleepingBlockEntity {
+ 
+-    @Shadow
+-    private long tickedGameTime;
+-
+     @Shadow
+     private native boolean isOnCooldown();
+ 
+@@ -77,29 +74,32 @@ public class HopperBlockEntityMixin extends BlockEntity implements SleepingBlock
+         WrappedBlockEntityTickInvokerAccessor tickWrapper = this.lithium$getTickWrapper();
+         if (tickWrapper != null) {
+             this.lithium$setSleepingTicker(tickWrapper.getWrapped());
+-            tickWrapper.callSetWrapped(SleepingBlockEntity.SLEEPING_BLOCK_ENTITY_TICKER);
+-
+-            // Set the last tick time to max value, so other hoppers transferring into this hopper will set it to 7gt
+-            // cooldown. Then when waking up, we make sure to not tick this hopper in the same gametick.
+-            // This makes the observable hopper cooldown not be different from vanilla.
+-            this.tickedGameTime = Long.MAX_VALUE;
++            // Keep the bound ticker installed: only its native slot can advance this hopper's clock.
+             return true;
+         }
+         return false;
+     }
+ 
++    @Override
++    public void wakeUpNow() {
++        this.sleepingTicker = null;
++    }
++
++    @Inject(method = "pushItemsTick", cancellable = true, at = @At(value = "INVOKE",
++            target = "Lnet/minecraft/world/level/block/entity/HopperBlockEntity;setCooldown(I)V", shift = At.Shift.AFTER))
++    private static void skipIdleTransfers(Level level, BlockPos pos, BlockState state, HopperBlockEntity hopper, CallbackInfo ci) {
++        // The native timestamp write and cooldown normalization have run. entityInside uses a separate call to tryMoveItems.
++        if (((SleepingBlockEntity) hopper).isSleeping()) {
++            ci.cancel();
++        }
++    }
++
+     @Inject(
+             method = "setCooldown(I)V",
+             at = @At("HEAD")
+     )
+     private void wakeUpOnCooldownSet(int transferCooldown, CallbackInfo ci) {
+-        if (transferCooldown == 7) {
+-            if (this.tickedGameTime == Long.MAX_VALUE) {
+-                this.sleepOnlyCurrentTick();
+-            } else {
+-                this.wakeUpNow();
+-            }
+-        } else if (transferCooldown > 0 && this.sleepingTicker != null) {
++        if (transferCooldown > 0) {
+             this.wakeUpNow();
+         }
+     }

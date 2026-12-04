@@ -1,0 +1,14 @@
+masked.direct	FAIL	ABC:false	ArrayIndexOutOfBoundsException
+masked.optionalHasNext	FAIL	ABC:false	ArrayIndexOutOfBoundsException
+identityMask.direct	FAIL	ABC:false	ArrayIndexOutOfBoundsException
+identityMask.end	FAIL	NoSuchElementException	ArrayIndexOutOfBoundsException
+identityMask.getFirstVisible	FAIL	ABC	ArrayIndexOutOfBoundsException
+identityMask.afterRejectedDuplicate	FAIL	0	1
+identityMask.churn	FAIL	1	1001
+hashed.iteratorSet	FAIL	1:B:false:true	0:-:false:true
+hashed.previousRemove	FAIL	[B]:false:true	NoSuchElementException
+hashed.sublistClear	FAIL	false	true
+hashed.invalidAdd	FAIL	false	true
+hashed.nullRemoval	FAIL	false	true
+bucket.exhausted	FAIL	NoSuchElementException	ArrayIndexOutOfBoundsException
+differences=13

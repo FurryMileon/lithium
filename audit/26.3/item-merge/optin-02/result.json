@@ -1,0 +1,104 @@
+{
+  "mode": "base",
+  "lithium_options": {
+    "mixin.experimental": "true",
+    "mixin.experimental.entity.block_caching": "false"
+  },
+  "vanilla_sha256": "d052f14d7a173734fba553711e5b570162e2f2a313267ee31a21b975a679be64",
+  "lithium_sha256": "7ea40df645c44d322d6af24d6c4c992e72707db1a9c182244e0cb8ebba6c667d",
+  "before": {
+    "case": [
+      36,
+      20,
+      18,
+      8
+    ],
+    "control": [
+      36,
+      20,
+      8
+    ],
+    "custom": [
+      64,
+      20
+    ],
+    "removed": [
+      12,
+      12,
+      20
+    ],
+    "filtered": [
+      36,
+      24,
+      24,
+      20,
+      8
+    ]
+  },
+  "after": {
+    "case": [
+      56,
+      0,
+      18,
+      8
+    ],
+    "control": [
+      64,
+      0,
+      0
+    ],
+    "custom": [
+      64,
+      20
+    ],
+    "removed": [
+      0,
+      24,
+      20
+    ],
+    "filtered": [
+      64,
+      24,
+      24,
+      0,
+      0
+    ]
+  },
+  "expected": {
+    "case": [
+      64,
+      0,
+      18,
+      0
+    ],
+    "control": [
+      64,
+      0,
+      0
+    ],
+    "custom": [
+      64,
+      20
+    ],
+    "removed": [
+      0,
+      24,
+      20
+    ],
+    "filtered": [
+      64,
+      24,
+      24,
+      0,
+      0
+    ]
+  },
+  "custom_after": {
+    "Age": 440,
+    "PickupDelay": 0
+  },
+  "custom_expected": {
+    "Age": 6,
+    "PickupDelay": 100
+  }
+}

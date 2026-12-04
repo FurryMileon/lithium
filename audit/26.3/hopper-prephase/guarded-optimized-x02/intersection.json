@@ -1,0 +1,2780 @@
+{
+  "mode": "guarded",
+  "vanilla_sha256": "d052f14d7a173734fba553711e5b570162e2f2a313267ee31a21b975a679be64",
+  "lithium_sha256": "1d75c17a8509a67431d93ae229fdfa54153a0cfd9346ecb0736d85b3d93e54eb",
+  "T_gametime": 80,
+  "positions": {
+    "ADH-control": {
+      "A": "1 96 2",
+      "D": "2 96 1",
+      "H": "2 96 2",
+      "B": "3 96 2"
+    },
+    "ADH-contact": {
+      "A": "6 96 2",
+      "D": "7 96 1",
+      "H": "7 96 2",
+      "B": "8 96 2"
+    },
+    "AHD-control": {
+      "A": "11 96 2",
+      "D": "12 96 1",
+      "H": "12 96 2",
+      "B": "13 96 2"
+    },
+    "AHD-contact": {
+      "A": "1 96 5",
+      "D": "2 96 4",
+      "H": "2 96 5",
+      "B": "3 96 5"
+    },
+    "DAH-control": {
+      "A": "6 96 5",
+      "D": "7 96 4",
+      "H": "7 96 5",
+      "B": "8 96 5"
+    },
+    "DAH-contact": {
+      "A": "11 96 5",
+      "D": "12 96 4",
+      "H": "12 96 5",
+      "B": "13 96 5"
+    },
+    "DHA-control": {
+      "A": "1 96 8",
+      "D": "2 96 7",
+      "H": "2 96 8",
+      "B": "3 96 8"
+    },
+    "DHA-contact": {
+      "A": "6 96 8",
+      "D": "7 96 7",
+      "H": "7 96 8",
+      "B": "8 96 8"
+    },
+    "HAD-control": {
+      "A": "11 96 8",
+      "D": "12 96 7",
+      "H": "12 96 8",
+      "B": "13 96 8"
+    },
+    "HAD-contact": {
+      "A": "1 96 11",
+      "D": "2 96 10",
+      "H": "2 96 11",
+      "B": "3 96 11"
+    },
+    "HDA-control": {
+      "A": "6 96 11",
+      "D": "7 96 10",
+      "H": "7 96 11",
+      "B": "8 96 11"
+    },
+    "HDA-contact": {
+      "A": "11 96 11",
+      "D": "12 96 10",
+      "H": "12 96 11",
+      "B": "13 96 11"
+    },
+    "witness-ADH-control": {
+      "A": "1 96 14",
+      "D": "2 96 13",
+      "H": "2 96 14",
+      "B": "3 96 14",
+      "W": "1 95 14"
+    },
+    "witness-ADH-contact": {
+      "A": "6 96 14",
+      "D": "7 96 13",
+      "H": "7 96 14",
+      "B": "8 96 14",
+      "W": "6 95 14"
+    }
+  },
+  "first_iron_in_barrel": {
+    "ADH-control": 7,
+    "ADH-contact": 6,
+    "AHD-control": 7,
+    "AHD-contact": 7,
+    "DAH-control": 7,
+    "DAH-contact": 6,
+    "DHA-control": 7,
+    "DHA-contact": 6,
+    "HAD-control": 7,
+    "HAD-contact": 7,
+    "HDA-control": 7,
+    "HDA-contact": 7
+  },
+  "empty_locked": {
+    "ADH-control": {
+      "H_locked": true,
+      "D_power": 15,
+      "A": [],
+      "A_cooldown_aux": 0,
+      "H": [],
+      "H_cooldown_aux": 0,
+      "B": []
+    },
+    "ADH-contact": {
+      "H_locked": true,
+      "D_power": 15,
+      "A": [],
+      "A_cooldown_aux": 0,
+      "H": [],
+      "H_cooldown_aux": 0,
+      "B": []
+    },
+    "AHD-control": {
+      "H_locked": true,
+      "D_power": 15,
+      "A": [],
+      "A_cooldown_aux": 0,
+      "H": [],
+      "H_cooldown_aux": 0,
+      "B": []
+    },
+    "AHD-contact": {
+      "H_locked": true,
+      "D_power": 15,
+      "A": [],
+      "A_cooldown_aux": 0,
+      "H": [],
+      "H_cooldown_aux": 0,
+      "B": []
+    },
+    "DAH-control": {
+      "H_locked": true,
+      "D_power": 15,
+      "A": [],
+      "A_cooldown_aux": 0,
+      "H": [],
+      "H_cooldown_aux": 0,
+      "B": []
+    },
+    "DAH-contact": {
+      "H_locked": true,
+      "D_power": 15,
+      "A": [],
+      "A_cooldown_aux": 0,
+      "H": [],
+      "H_cooldown_aux": 0,
+      "B": []
+    },
+    "DHA-control": {
+      "H_locked": true,
+      "D_power": 15,
+      "A": [],
+      "A_cooldown_aux": 0,
+      "H": [],
+      "H_cooldown_aux": 0,
+      "B": []
+    },
+    "DHA-contact": {
+      "H_locked": true,
+      "D_power": 15,
+      "A": [],
+      "A_cooldown_aux": 0,
+      "H": [],
+      "H_cooldown_aux": 0,
+      "B": []
+    },
+    "HAD-control": {
+      "H_locked": true,
+      "D_power": 15,
+      "A": [],
+      "A_cooldown_aux": 0,
+      "H": [],
+      "H_cooldown_aux": 0,
+      "B": []
+    },
+    "HAD-contact": {
+      "H_locked": true,
+      "D_power": 15,
+      "A": [],
+      "A_cooldown_aux": 0,
+      "H": [],
+      "H_cooldown_aux": 0,
+      "B": []
+    },
+    "HDA-control": {
+      "H_locked": true,
+      "D_power": 15,
+      "A": [],
+      "A_cooldown_aux": 0,
+      "H": [],
+      "H_cooldown_aux": 0,
+      "B": []
+    },
+    "HDA-contact": {
+      "H_locked": true,
+      "D_power": 15,
+      "A": [],
+      "A_cooldown_aux": 0,
+      "H": [],
+      "H_cooldown_aux": 0,
+      "B": []
+    },
+    "witness-ADH-control": {
+      "H_locked": true,
+      "D_power": 15,
+      "A": [],
+      "A_cooldown_aux": 0,
+      "H": [],
+      "H_cooldown_aux": 0,
+      "B": [],
+      "W": [],
+      "W_cooldown_aux": 0
+    },
+    "witness-ADH-contact": {
+      "H_locked": true,
+      "D_power": 15,
+      "A": [],
+      "A_cooldown_aux": 0,
+      "H": [],
+      "H_cooldown_aux": 0,
+      "B": [],
+      "W": [],
+      "W_cooldown_aux": 0
+    }
+  },
+  "samples": {
+    "-1": {
+      "ADH-control": {
+        "H_locked": true,
+        "D_power": 15,
+        "A": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": []
+      },
+      "ADH-contact": {
+        "H_locked": true,
+        "D_power": 15,
+        "A": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": []
+      },
+      "AHD-control": {
+        "H_locked": true,
+        "D_power": 15,
+        "A": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": []
+      },
+      "AHD-contact": {
+        "H_locked": true,
+        "D_power": 15,
+        "A": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": []
+      },
+      "DAH-control": {
+        "H_locked": true,
+        "D_power": 15,
+        "A": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": []
+      },
+      "DAH-contact": {
+        "H_locked": true,
+        "D_power": 15,
+        "A": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": []
+      },
+      "DHA-control": {
+        "H_locked": true,
+        "D_power": 15,
+        "A": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": []
+      },
+      "DHA-contact": {
+        "H_locked": true,
+        "D_power": 15,
+        "A": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": []
+      },
+      "HAD-control": {
+        "H_locked": true,
+        "D_power": 15,
+        "A": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": []
+      },
+      "HAD-contact": {
+        "H_locked": true,
+        "D_power": 15,
+        "A": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": []
+      },
+      "HDA-control": {
+        "H_locked": true,
+        "D_power": 15,
+        "A": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": []
+      },
+      "HDA-contact": {
+        "H_locked": true,
+        "D_power": 15,
+        "A": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": []
+      },
+      "witness-ADH-control": {
+        "H_locked": true,
+        "D_power": 15,
+        "A": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": [],
+        "W": [],
+        "W_cooldown_aux": 0
+      },
+      "witness-ADH-contact": {
+        "H_locked": true,
+        "D_power": 15,
+        "A": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": [],
+        "W": [],
+        "W_cooldown_aux": 0
+      }
+    },
+    "0": {
+      "ADH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 8,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 7,
+        "B": []
+      },
+      "ADH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 7,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 6,
+        "B": []
+      },
+      "AHD-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 8,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 7,
+        "B": []
+      },
+      "AHD-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 7,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 7,
+        "B": []
+      },
+      "DAH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 8,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 7,
+        "B": []
+      },
+      "DAH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 7,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 6,
+        "B": []
+      },
+      "DHA-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 8,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 7,
+        "B": []
+      },
+      "DHA-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 7,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 6,
+        "B": []
+      },
+      "HAD-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 8,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 7,
+        "B": []
+      },
+      "HAD-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 7,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 7,
+        "B": []
+      },
+      "HDA-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 8,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 7,
+        "B": []
+      },
+      "HDA-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 7,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 7,
+        "B": []
+      },
+      "witness-ADH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": [],
+        "W": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "W_cooldown_aux": 8
+      },
+      "witness-ADH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 7,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 6,
+        "B": [],
+        "W": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "W_cooldown_aux": 8
+      }
+    },
+    "1": {
+      "ADH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 7,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 6,
+        "B": []
+      },
+      "ADH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 6,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 5,
+        "B": []
+      },
+      "AHD-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 7,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 6,
+        "B": []
+      },
+      "AHD-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 6,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 6,
+        "B": []
+      },
+      "DAH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 7,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 6,
+        "B": []
+      },
+      "DAH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 6,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 5,
+        "B": []
+      },
+      "DHA-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 7,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 6,
+        "B": []
+      },
+      "DHA-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 6,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 5,
+        "B": []
+      },
+      "HAD-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 7,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 6,
+        "B": []
+      },
+      "HAD-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 6,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 6,
+        "B": []
+      },
+      "HDA-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 7,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 6,
+        "B": []
+      },
+      "HDA-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 6,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 6,
+        "B": []
+      },
+      "witness-ADH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": [],
+        "W": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "W_cooldown_aux": 7
+      },
+      "witness-ADH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 6,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 5,
+        "B": [],
+        "W": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "W_cooldown_aux": 7
+      }
+    },
+    "2": {
+      "ADH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 6,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 5,
+        "B": []
+      },
+      "ADH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 5,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 4,
+        "B": []
+      },
+      "AHD-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 6,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 5,
+        "B": []
+      },
+      "AHD-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 5,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 5,
+        "B": []
+      },
+      "DAH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 6,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 5,
+        "B": []
+      },
+      "DAH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 5,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 4,
+        "B": []
+      },
+      "DHA-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 6,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 5,
+        "B": []
+      },
+      "DHA-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 5,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 4,
+        "B": []
+      },
+      "HAD-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 6,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 5,
+        "B": []
+      },
+      "HAD-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 5,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 5,
+        "B": []
+      },
+      "HDA-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 6,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 5,
+        "B": []
+      },
+      "HDA-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 5,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 5,
+        "B": []
+      },
+      "witness-ADH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": [],
+        "W": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "W_cooldown_aux": 6
+      },
+      "witness-ADH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 5,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 4,
+        "B": [],
+        "W": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "W_cooldown_aux": 6
+      }
+    },
+    "3": {
+      "ADH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 5,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 4,
+        "B": []
+      },
+      "ADH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 4,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 3,
+        "B": []
+      },
+      "AHD-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 5,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 4,
+        "B": []
+      },
+      "AHD-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 4,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 4,
+        "B": []
+      },
+      "DAH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 5,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 4,
+        "B": []
+      },
+      "DAH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 4,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 3,
+        "B": []
+      },
+      "DHA-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 5,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 4,
+        "B": []
+      },
+      "DHA-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 4,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 3,
+        "B": []
+      },
+      "HAD-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 5,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 4,
+        "B": []
+      },
+      "HAD-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 4,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 4,
+        "B": []
+      },
+      "HDA-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 5,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 4,
+        "B": []
+      },
+      "HDA-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 4,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 4,
+        "B": []
+      },
+      "witness-ADH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": [],
+        "W": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "W_cooldown_aux": 5
+      },
+      "witness-ADH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 4,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 3,
+        "B": [],
+        "W": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "W_cooldown_aux": 5
+      }
+    },
+    "4": {
+      "ADH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 4,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 3,
+        "B": []
+      },
+      "ADH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 3,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 2,
+        "B": []
+      },
+      "AHD-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 4,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 3,
+        "B": []
+      },
+      "AHD-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 3,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 3,
+        "B": []
+      },
+      "DAH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 4,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 3,
+        "B": []
+      },
+      "DAH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 3,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 2,
+        "B": []
+      },
+      "DHA-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 4,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 3,
+        "B": []
+      },
+      "DHA-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 3,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 2,
+        "B": []
+      },
+      "HAD-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 4,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 3,
+        "B": []
+      },
+      "HAD-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 3,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 3,
+        "B": []
+      },
+      "HDA-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 4,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 3,
+        "B": []
+      },
+      "HDA-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 3,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 3,
+        "B": []
+      },
+      "witness-ADH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": [],
+        "W": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "W_cooldown_aux": 4
+      },
+      "witness-ADH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 3,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 2,
+        "B": [],
+        "W": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "W_cooldown_aux": 4
+      }
+    },
+    "5": {
+      "ADH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 3,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 2,
+        "B": []
+      },
+      "ADH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 2,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 1,
+        "B": []
+      },
+      "AHD-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 3,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 2,
+        "B": []
+      },
+      "AHD-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 2,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 2,
+        "B": []
+      },
+      "DAH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 3,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 2,
+        "B": []
+      },
+      "DAH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 2,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 1,
+        "B": []
+      },
+      "DHA-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 3,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 2,
+        "B": []
+      },
+      "DHA-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 2,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 1,
+        "B": []
+      },
+      "HAD-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 3,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 2,
+        "B": []
+      },
+      "HAD-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 2,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 2,
+        "B": []
+      },
+      "HDA-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 3,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 2,
+        "B": []
+      },
+      "HDA-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 2,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 2,
+        "B": []
+      },
+      "witness-ADH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": [],
+        "W": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "W_cooldown_aux": 3
+      },
+      "witness-ADH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 2,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 1,
+        "B": [],
+        "W": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "W_cooldown_aux": 3
+      }
+    },
+    "6": {
+      "ADH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 2,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 1,
+        "B": []
+      },
+      "ADH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 1,
+        "H": [],
+        "H_cooldown_aux": 8,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "AHD-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 2,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 1,
+        "B": []
+      },
+      "AHD-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 1,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 1,
+        "B": []
+      },
+      "DAH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 2,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 1,
+        "B": []
+      },
+      "DAH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 1,
+        "H": [],
+        "H_cooldown_aux": 8,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "DHA-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 2,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 1,
+        "B": []
+      },
+      "DHA-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 1,
+        "H": [],
+        "H_cooldown_aux": 8,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "HAD-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 2,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 1,
+        "B": []
+      },
+      "HAD-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 1,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 1,
+        "B": []
+      },
+      "HDA-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 2,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 1,
+        "B": []
+      },
+      "HDA-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "A_cooldown_aux": 1,
+        "H": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 1,
+        "B": []
+      },
+      "witness-ADH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": [],
+        "W": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "W_cooldown_aux": 2
+      },
+      "witness-ADH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 1,
+        "H": [],
+        "H_cooldown_aux": 8,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "W": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "W_cooldown_aux": 2
+      }
+    },
+    "7": {
+      "ADH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 1,
+        "H": [],
+        "H_cooldown_aux": 8,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "ADH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 8,
+        "H": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 7,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "AHD-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 1,
+        "H": [],
+        "H_cooldown_aux": 8,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "AHD-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 8,
+        "H": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 1
+          }
+        ],
+        "H_cooldown_aux": 8,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "DAH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 1,
+        "H": [],
+        "H_cooldown_aux": 8,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "DAH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 8,
+        "H": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 7,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "DHA-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 1,
+        "H": [],
+        "H_cooldown_aux": 8,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "DHA-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 8,
+        "H": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 7,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "HAD-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 1,
+        "H": [],
+        "H_cooldown_aux": 8,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "HAD-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 8,
+        "H": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 7,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "HDA-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 1,
+        "H": [],
+        "H_cooldown_aux": 8,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "HDA-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 8,
+        "H": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 7,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "witness-ADH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": [],
+        "W": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "W_cooldown_aux": 1
+      },
+      "witness-ADH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 7,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "W": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "W_cooldown_aux": 1
+      }
+    },
+    "8": {
+      "ADH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 7,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "ADH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 7,
+        "H": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 6,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "AHD-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 7,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "AHD-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 7,
+        "H": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 1
+          }
+        ],
+        "H_cooldown_aux": 7,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "DAH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 7,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "DAH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 7,
+        "H": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 6,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "DHA-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 7,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "DHA-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 7,
+        "H": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 6,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "HAD-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 7,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "HAD-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 7,
+        "H": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 6,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "HDA-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 7,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "HDA-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 7,
+        "H": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "H_cooldown_aux": 6,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ]
+      },
+      "witness-ADH-control": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 0,
+        "B": [],
+        "W": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "W_cooldown_aux": 0
+      },
+      "witness-ADH-contact": {
+        "H_locked": false,
+        "D_power": 0,
+        "A": [],
+        "A_cooldown_aux": 0,
+        "H": [],
+        "H_cooldown_aux": 6,
+        "B": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "W": [
+          {
+            "id": "minecraft:dirt",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "W_cooldown_aux": 0
+      }
+    }
+  }
+}

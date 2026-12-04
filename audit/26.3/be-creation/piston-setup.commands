@@ -1,0 +1,11 @@
+fill 2 78 5 13 85 12 air
+setblock 4 80 6 hopper[facing=north]
+setblock 3 80 6 structure_block[mode=save]{mode:"SAVE",name:"probe:hopper",posX:1,posY:0,posZ:0,sizeX:1,sizeY:1,sizeZ:1}
+setblock 3 79 6 redstone_block
+setblock 11 80 11 structure_block[mode=load]{mode:"LOAD",name:"probe:hopper",posX:0,posY:2,posZ:0}
+setblock 11 83 11 chest[facing=north,type=left]
+setblock 12 83 11 chest[facing=north,type=right]
+item replace block 11 83 11 container.0 with diamond
+setblock 4 81 6 repeating_command_block{auto:1b,Command:"execute if block 11 82 11 hopper unless block 12 82 11 hopper run setblock 12 82 11 hopper[facing=north]"}
+setblock 8 80 11 piston[facing=east]
+setblock 9 80 11 redstone_block

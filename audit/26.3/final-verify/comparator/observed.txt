@@ -1,0 +1,2 @@
+stable: [11, 6, 10, 11]
+after silent disconnect: [0, 0, 10, 11]
