@@ -121,7 +121,6 @@
     "collections.entity_filtering.ClassInstanceMultiMapMixin",
     "collections.entity_ticking.EntityTickListMixin",
     "collections.mob_spawning.MobSpawnSettingsMixin",
-    "collections.mob_spawning.WeightedListMixin",
     "entity.collisions.block_effects.InsideBlockEffectApplier$StepBasedCollectorMixin",
     "entity.collisions.intersection.EntityGetterMixin",
     "entity.collisions.intersection.LevelMixin",

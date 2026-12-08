@@ -294,7 +294,7 @@ Copy entity hashmap instead of duplicating the list using iteration
   
 ### `mixin.collections.mob_spawning`
 (default: `true`)  
-Uses custom hashset/list combination for faster mob spawn checks
+Uses EnumMap for mob spawn settings
   
 ### `mixin.collections.poi_types`
 (default: `true`)  
