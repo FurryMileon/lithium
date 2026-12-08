@@ -4,6 +4,7 @@ import net.caffeinemc.mods.lithium.api.inventory.LithiumTransferConditionInvento
 import net.caffeinemc.mods.lithium.common.util.DirectionConstants;
 import net.caffeinemc.mods.lithium.common.world.WorldHelper;
 import net.caffeinemc.mods.lithium.common.world.blockentity.BlockEntityGetter;
+import net.caffeinemc.mods.lithium.mixin.block.hopper.CompoundContainerAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
@@ -19,6 +20,7 @@ import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.BitSet;
 import java.util.Map;
 
 public class HopperHelper {
@@ -69,13 +71,34 @@ public class HopperHelper {
         return false;
     }
 
-    private static int calculateReducedSignalStrength(float contentWeight, int inventorySize, int inventoryMaxCountPerStack, int numOccupiedSlots, int itemStackCount, int itemStackMaxCount) {
-        //contentWeight adaption can include rounding error for non-power of 2 max stack sizes, which do not exist in vanilla anyways
-        int maxStackSize = Math.min(inventoryMaxCountPerStack, itemStackMaxCount);
-        int newNumOccupiedSlots = numOccupiedSlots - (itemStackCount == 1 ? 1 : 0);
-        float newContentWeight = contentWeight - (1f / (float) maxStackSize);
-        newContentWeight /= (float) inventorySize;
-        return Mth.floor(newContentWeight * 14.0F) + (newNumOccupiedSlots > 0 ? 1 : 0);
+    private static final double[] COMPARATOR_RECIPROCALS = createComparatorReciprocals();
+
+    private static double[] createComparatorReciprocals() {
+        double[] reciprocals = new double[100];
+        for (int i = 1; i < reciprocals.length; i++) {
+            reciprocals[i] = 1.0 / i;
+        }
+        return reciprocals;
+    }
+
+    private static float getComparatorContribution(int count, int maxStackSize) {
+        // Round count to float before the wider multiplication, as vanilla does before division.
+        // For each vanilla limit 1..99 this rounds to exactly the same float quotient.
+        // Other limits use direct division in the same algorithm, never inventory resumming.
+        float numerator = (float) count;
+        return maxStackSize > 0 && maxStackSize < COMPARATOR_RECIPROCALS.length
+                ? (float) (numerator * COMPARATOR_RECIPROCALS[maxStackSize])
+                : numerator / (float) maxStackSize;
+    }
+
+    private static int getComparatorSignal(float weight, int size) {
+        // [VanillaCopy] AbstractContainerMenu#getRedstoneSignalFromContainer: same float average.
+        // Real positive container sums divided by their size stay normal, so the
+        // reciprocal also rounds exactly for sizes 1..99. Keep this float boundary.
+        float average = size > 0 && size < COMPARATOR_RECIPROCALS.length
+                ? (float) ((double) weight * COMPARATOR_RECIPROCALS[size])
+                : weight / (float) size;
+        return Mth.lerpDiscrete(average, 0, 15);
     }
 
     public static ComparatorUpdatePattern determineComparatorUpdatePattern(Container from, LithiumStackList fromStackList, @Nullable CompoundContainer parentInventory, @Nullable LithiumDoubleStackList parentStackList) {
@@ -85,44 +108,104 @@ public class HopperHelper {
 
         Container measuredContainer = parentInventory != null ? parentInventory : from;
         LithiumStackList measuredStackList = parentStackList != null ? parentStackList : fromStackList;
-        //calculate the signal strength of the inventory, but also keep the content weight variable
-        float contentWeight = 0f;
-        int numOccupiedSlots = 0;
-
-        for (int j = 0; j < measuredContainer.getContainerSize(); ++j) {
-            ItemStack itemStack = measuredStackList.get(j);
-            if (!itemStack.isEmpty()) {
-                int maxStackSize = Math.min(measuredContainer.getMaxStackSize(), itemStack.getMaxStackSize());
-                contentWeight += itemStack.getCount() / (float) maxStackSize;
-                ++numOccupiedSlots;
+        int measuredSize = measuredContainer.getContainerSize();
+        int fromSize = from.getContainerSize();
+        int fromOffset = 0;
+        if (parentInventory != null) {
+            CompoundContainerAccessor halves = (CompoundContainerAccessor) parentInventory;
+            if (from == halves.getSecond()) {
+                fromOffset = halves.getFirst().getContainerSize();
+            } else {
+                assert from == halves.getFirst();
             }
         }
-        float f = contentWeight;
-        f /= (float) measuredContainer.getContainerSize();
-        int originalSignalStrength = Mth.floor(f * 14.0F) + (numOccupiedSlots > 0 ? 1 : 0);
-        //TODO as non-power of two max stack sizes can exist via components, this calculation needs a fallback or change.
 
-        ComparatorUpdatePattern updatePattern = ComparatorUpdatePattern.NO_UPDATE;
-        //check the signal strength change when failing to extract from each slot
-        int[] availableSlots = from instanceof WorldlyContainer ? ((WorldlyContainer) from).getSlotsForFace(Direction.DOWN) : null;
         WorldlyContainer sidedInventory = from instanceof WorldlyContainer ? (WorldlyContainer) from : null;
-        int fromSize = availableSlots != null ? availableSlots.length : from.getContainerSize();
-        for (int i = 0; i < fromSize; i++) {
-            int fromSlot = availableSlots != null ? availableSlots[i] : i;
-            ItemStack itemStack = fromStackList.get(fromSlot);
-            if (!itemStack.isEmpty() && (sidedInventory == null || sidedInventory.canTakeItemThroughFace(fromSlot, itemStack, Direction.DOWN))) {
-                int newSignalStrength = calculateReducedSignalStrength(contentWeight, measuredContainer.getContainerSize(), measuredContainer.getMaxStackSize(), numOccupiedSlots, itemStack.getCount(), itemStack.getMaxStackSize());
-                if (newSignalStrength != originalSignalStrength) {
-                    updatePattern = updatePattern.thenDecrementUpdateIncrementUpdate();
-                } else {
-                    updatePattern = updatePattern.thenUpdate();
+        long potentialSlots = 0L;
+        BitSet additionalPotentialSlots = null;
+        int firstEligibleIndex = -1;
+        if (sidedInventory != null) {
+            // Find the first allowed extraction in the supplied order (furnace: {2, 1}).
+            // Later candidates are only marked here; test their pure predicates using
+            // stacks already read by the summation loop. A stable snapshot is required.
+            for (int fromSlot : sidedInventory.getSlotsForFace(Direction.DOWN)) {
+                if (firstEligibleIndex < 0) {
+                    ItemStack stack = fromStackList.get(fromSlot);
+                    if (stack.isEmpty() || !sidedInventory.canTakeItemThroughFace(fromSlot, stack, Direction.DOWN)) {
+                        continue;
+                    }
+                    firstEligibleIndex = fromOffset + fromSlot;
                 }
-                if (!updatePattern.isChainable()) {
-                    break; //if the pattern is indistinguishable from all extensions of the pattern, stop iterating
+                if (fromSlot < Long.SIZE) {
+                    potentialSlots |= 1L << fromSlot;
+                } else {
+                    // Only unusually large modded sided inventories need a temporary bit set.
+                    // Vanilla uses the local long above and allocates nothing per call.
+                    if (additionalPotentialSlots == null) {
+                        additionalPotentialSlots = new BitSet();
+                    }
+                    additionalPotentialSlots.set(fromSlot);
                 }
             }
+            if (firstEligibleIndex < 0) {
+                return ComparatorUpdatePattern.NO_UPDATE;
+            }
         }
-        return updatePattern;
+
+        // Adding a fixed nonnegative float is monotone. Propagating the minimum
+        // of all single-removal histories therefore preserves its exact vanilla
+        // rounded value; keep the first extraction history separately for the pattern.
+        float prefix = 0.0F;
+        float minimum = Float.POSITIVE_INFINITY;
+        float first = Float.POSITIVE_INFINITY;
+        for (int slot = 0; slot < measuredSize; slot++) {
+            ItemStack stack = measuredStackList.get(slot);
+            if (stack.isEmpty()) {
+                continue;
+            }
+            int count = stack.getCount();
+            int maxStackSize = measuredContainer.getMaxStackSize(stack);
+            float weight = getComparatorContribution(count, maxStackSize);
+            minimum += weight;
+            first += weight;
+
+            int localSlot = slot - fromOffset;
+            boolean eligible = localSlot >= 0 && localSlot < fromSize;
+            if (eligible && sidedInventory != null) {
+                eligible = localSlot < Long.SIZE ? (potentialSlots & (1L << localSlot)) != 0
+                        : additionalPotentialSlots != null && additionalPotentialSlots.get(localSlot);
+                if (eligible && slot != firstEligibleIndex) {
+                    eligible = sidedInventory.canTakeItemThroughFace(localSlot, stack, Direction.DOWN);
+                }
+            }
+            if (eligible) {
+                if (firstEligibleIndex < 0) {
+                    firstEligibleIndex = slot;
+                }
+                // Materialize the float quotient before adding; do not fuse the wider product.
+                float reducedWeight = getComparatorContribution(count - 1, maxStackSize);
+                float candidate = prefix + reducedWeight;
+                if (candidate < minimum) {
+                    minimum = candidate;
+                }
+                if (slot == firstEligibleIndex) {
+                    first = candidate;
+                }
+            }
+            prefix += weight;
+        }
+
+        if (firstEligibleIndex < 0) {
+            return ComparatorUpdatePattern.NO_UPDATE;
+        }
+        int originalSignal = getComparatorSignal(prefix, measuredSize);
+        if (getComparatorSignal(minimum, measuredSize) == originalSignal) {
+            return ComparatorUpdatePattern.UPDATE;
+        }
+        if (first == minimum || getComparatorSignal(first, measuredSize) != originalSignal) {
+            return ComparatorUpdatePattern.DECREMENT_UPDATE_INCREMENT_UPDATE;
+        }
+        return ComparatorUpdatePattern.UPDATE_DECREMENT_UPDATE_INCREMENT_UPDATE;
     }
 
     public static Container replaceDoubleInventory(Container blockInventory) {
