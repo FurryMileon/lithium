@@ -8,6 +8,7 @@ import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
 import net.caffeinemc.mods.lithium.common.world.chunk.CompactingPackedIntegerArray;
 import net.caffeinemc.mods.lithium.common.world.chunk.LithiumHashPalette;
+import net.caffeinemc.mods.lithium.common.world.chunk.PaletteScratch;
 import net.caffeinemc.mods.lithium.mixin.util.accessors.StrategyAccessor;
 import net.minecraft.util.BitStorage;
 import net.minecraft.util.SimpleBitStorage;
@@ -16,6 +17,7 @@ import net.minecraft.world.level.chunk.*;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
@@ -34,9 +36,6 @@ import java.util.stream.LongStream;
  */
 @Mixin(value = PalettedContainer.class, priority = 50 /*Apply mixin first to avoid replacing lambdas from other mods that wrap the original lambda*/)
 public abstract class PalettedContainerMixin<T> {
-    private static final ThreadLocal<short[]> CACHED_ARRAY_4096 = ThreadLocal.withInitial(() -> new short[4096]);
-    private static final ThreadLocal<short[]> CACHED_ARRAY_64 = ThreadLocal.withInitial(() -> new short[64]);
-
     @Shadow
     public abstract void acquire();
 
@@ -63,14 +62,23 @@ public abstract class PalettedContainerMixin<T> {
     @Overwrite
     public PalettedContainerRO.PackedData<T> pack(Strategy<T> strategy) {
         this.acquire();
+        try {
+            return this.lithium$pack(strategy);
+        } finally {
+            this.release();
+        }
+    }
 
+    @Unique
+    private PalettedContainerRO.PackedData<T> lithium$pack(Strategy<T> strategy) {
         // The palette that will be serialized
         LithiumHashPalette<T> hashPalette = null;
         Optional<LongStream> data = Optional.empty();
         List<T> elements = null;
 
-        final Palette<T> palette = this.data.palette();
-        final BitStorage storage = this.data.storage();
+        final PalettedContainer.Data<T> source = this.data;
+        final Palette<T> palette = source.palette();
+        final BitStorage storage = source.storage();
         if (storage instanceof ZeroBitStorage || palette.getSize() == 1) {
             // If the palette only contains one entry, don't attempt to repack it.
             elements = List.of(palette.valueFor(0));
@@ -80,9 +88,10 @@ public abstract class PalettedContainerMixin<T> {
 
         if (elements == null) {
             LithiumHashPalette<T> compactedPalette = new LithiumHashPalette<>(storage.getBits());
-            short[] array = this.getOrCreate(strategy.entryCount());
+            PaletteScratch scratch = PaletteScratch.get();
+            short[] array = scratch.takeIndices(strategy.entryCount());
 
-            ((CompactingPackedIntegerArray) storage).lithium$compact(this.data.palette(), compactedPalette, array);
+            ((CompactingPackedIntegerArray) storage).lithium$compact(palette, compactedPalette, array);
 
             // If the palette didn't change during compaction, do a simple copy of the data array
             Configuration origConfig;
@@ -105,22 +114,14 @@ public abstract class PalettedContainerMixin<T> {
 
                 elements = compactedPalette.getElements();
             }
+            scratch.returnIndices(array);
         }
 
-        this.release();
         return new PalettedContainerRO.PackedData<>(elements, data);
     }
 
     private Optional<LongStream> asOptional(long[] data) {
         return Optional.of(Arrays.stream(data));
-    }
-
-    private short[] getOrCreate(int size) {
-        return switch (size) {
-            case 64 -> CACHED_ARRAY_64.get();
-            case 4096 -> CACHED_ARRAY_4096.get();
-            default -> new short[size];
-        };
     }
 
     /**
@@ -166,8 +167,8 @@ public abstract class PalettedContainerMixin<T> {
             return output;
         }
 
-        //This mixin should be applied first for mod compatibility reasons
-        short[] countsArray = new short[this.data.palette().getSize()];
+        // The random tick mixin wraps this consumer. Both use the table synchronously during getAll.
+        short[] countsArray = PaletteScratch.get().takeTable(this.data.palette().getSize());
         countsRef.set(countsArray);
         return i -> countsArray[i]++;
     }
@@ -186,6 +187,7 @@ public abstract class PalettedContainerMixin<T> {
             for (int i = 0; i < countsArray.length; i++) {
                 output.accept(this.data.palette().valueFor(i), countsArray[i]);
             }
+            PaletteScratch.get().returnTable(countsArray);
         }
     }
 }
