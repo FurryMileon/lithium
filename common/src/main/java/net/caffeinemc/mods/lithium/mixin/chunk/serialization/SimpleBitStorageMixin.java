@@ -1,6 +1,7 @@
 package net.caffeinemc.mods.lithium.mixin.chunk.serialization;
 
 import net.caffeinemc.mods.lithium.common.world.chunk.CompactingPackedIntegerArray;
+import net.caffeinemc.mods.lithium.common.world.chunk.PaletteScratch;
 import net.minecraft.util.SimpleBitStorage;
 import net.minecraft.world.level.chunk.Palette;
 import net.minecraft.world.level.chunk.PaletteResize;
@@ -45,10 +46,12 @@ public abstract class SimpleBitStorageMixin implements CompactingPackedIntegerAr
 
         PaletteResize<T> noResizeExpected = PaletteResize.noResizeExpected();
 
-        short[] mappings = new short[(int) (this.mask + 1)];
+        PaletteScratch scratch = PaletteScratch.get();
+        short[] mappings = scratch.takeTable((int) (this.mask + 1));
 
         int idx = 0;
 
+        words:
         for (long word : this.data) {
             long bits = word;
 
@@ -67,9 +70,10 @@ public abstract class SimpleBitStorageMixin implements CompactingPackedIntegerAr
                 ++idx;
 
                 if (idx >= this.size) {
-                    return;
+                    break words;
                 }
             }
         }
+        scratch.returnTable(mappings);
     }
 }
